@@ -1,6 +1,6 @@
 # Hapo's blog
 
-个人博客 <https://wuyichao71.github.io/>，基于 [Astro](https://astro.build) 构建，推送到 `main` 后运行 `npm run deploy` 发布到 GitHub Pages（`gh-pages` 分支）。
+个人博客 <https://wuyichao71.github.io/>，基于 [Astro](https://astro.build) 构建，推送到 `main` 后由 GitHub Actions（`.github/workflows/deploy.yml`）自动构建并部署到 GitHub Pages。
 
 ## 常用命令
 
@@ -10,7 +10,6 @@ npm run dev          # 本地预览 http://localhost:4321（会显示草稿）
 npm run new -- "标题" # 新建文章（默认是草稿）
 npm run build        # 类型检查 + 构建 + 生成搜索索引，输出到 dist/
 npm run preview      # 预览构建结果
-npm run deploy       # 构建并发布到 gh-pages 分支
 ```
 
 ## 写文章
