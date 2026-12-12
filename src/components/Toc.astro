@@ -1,0 +1,50 @@
+---
+import type { MarkdownHeading } from 'astro';
+interface Props { headings: MarkdownHeading[] }
+const { headings } = Astro.props;
+const min = Math.min(...headings.map((h) => h.depth));
+---
+<details class="toc" open>
+  <summary>目录</summary>
+  <ol>
+    {headings.map((h) => (
+      <li style={`--indent:${h.depth - min}`}><a href={`#${h.slug}`}>{h.text}</a></li>
+    ))}
+  </ol>
+</details>
+<style>
+  .toc { font-size: 0.9rem; margin: 0 0 2rem; padding: 0.7rem 1rem; border: 1px solid var(--border); border-radius: 8px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--muted); }
+  ol { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+  li { padding-left: calc(var(--indent) * 1.1rem); line-height: 1.7; }
+  a { color: var(--fg); }
+  a:hover { color: var(--accent); }
+  @media (min-width: 1280px) {
+    .toc {
+      position: fixed; top: 8rem; left: calc(50% + var(--max) / 2 + 1.5rem);
+      width: 15rem; max-height: calc(100vh - 10rem); overflow-y: auto; border: 0; padding: 0;
+    }
+    .toc summary { pointer-events: none; list-style: none; }
+    .toc summary::-webkit-details-marker { display: none; }
+    a.active { color: var(--accent); font-weight: 600; }
+  }
+</style>
+<script>
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('.toc a')].map((a) => [decodeURIComponent(a.hash.slice(1)), a]),
+  );
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        links.forEach((a) => a.classList.remove('active'));
+        links.get(e.target.id)?.classList.add('active');
+      }
+    },
+    { rootMargin: '0px 0px -75% 0px' },
+  );
+  links.forEach((_, id) => {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+</script>

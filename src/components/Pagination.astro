@@ -1,0 +1,16 @@
+---
+interface Props { current: number; total: number }
+const { current, total } = Astro.props;
+const href = (n: number) => (n === 1 ? '/' : `/page/${n}/`);
+---
+{total > 1 && (
+  <nav class="pager" aria-label="分页">
+    {current > 1 ? <a href={href(current - 1)}>← 较新</a> : <span />}
+    <span class="muted">{current} / {total}</span>
+    {current < total ? <a href={href(current + 1)}>较早 →</a> : <span />}
+  </nav>
+)}
+<style>
+  .pager { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin: 1.5rem 0; font-size: 0.95rem; }
+  .pager > :last-child { text-align: right; }
+</style>

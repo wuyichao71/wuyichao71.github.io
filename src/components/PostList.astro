@@ -1,0 +1,27 @@
+---
+import { excerpt, postUrl, type Post } from '../lib/posts';
+import PostMeta from './PostMeta.astro';
+interface Props { posts: Post[] }
+const { posts } = Astro.props;
+---
+<ol class="posts">
+  {posts.map((post) => (
+    <li>
+      <article>
+        <h2><a href={postUrl(post)}>{post.data.title}{post.data.draft && <span class="draft">草稿</span>}</a></h2>
+        <PostMeta post={post} />
+        <p>{excerpt(post)}</p>
+      </article>
+    </li>
+  ))}
+</ol>
+<style>
+  .posts { list-style: none; padding: 0; margin: 0; }
+  li { padding: 1.6rem 0; border-bottom: 1px solid var(--border); }
+  li:last-child { border-bottom: 0; }
+  h2 { font-size: 1.25rem; line-height: 1.4; margin: 0 0 0.35rem; }
+  h2 a { color: var(--fg); }
+  h2 a:hover { color: var(--accent); text-decoration: none; }
+  p { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.95rem; }
+  .draft { font-size: 0.7rem; vertical-align: middle; margin-left: 0.5rem; padding: 0.1em 0.5em; border: 1px solid; border-radius: 4px; color: #c2410c; }
+</style>

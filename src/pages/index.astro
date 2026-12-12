@@ -1,0 +1,8 @@
+---
+import Home from '../components/Home.astro';
+import { SITE } from '../consts';
+import { getPosts } from '../lib/posts';
+const posts = await getPosts();
+const total = Math.ceil(posts.length / SITE.pageSize);
+---
+<Home posts={posts.slice(0, SITE.pageSize)} current={1} total={total} />

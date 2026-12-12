@@ -1,0 +1,14 @@
+---
+import { SITE, SOCIAL } from '../consts';
+const year = new Date().getFullYear();
+---
+<footer class="container">
+  <p>
+    {SOCIAL.map(({ href, label }, i) => (<>{i > 0 && ' · '}<a href={href}>{label}</a></>))}
+  </p>
+  <p class="muted">© 2022–{year} {SITE.author} · 内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可</p>
+</footer>
+<style>
+  footer { margin-top: 4rem; padding: 1.5rem 1.25rem 2.5rem; border-top: 1px solid var(--border); font-size: 0.85rem; text-align: center; }
+  p { margin: 0.2rem 0; }
+</style>

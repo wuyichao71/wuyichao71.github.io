@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts, groupBy, termSlug } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return groupBy(await getPosts(), 'tags').map(([term, posts]) => ({
+    params: { term: termSlug(term) },
+    props: { term, posts },
+  }));
+}
+const { term, posts } = Astro.props;
+---
+<Base title={`标签：${term}`}>
+  <h1 class="page-title">标签：#{term} <small class="muted">{posts.length} 篇</small></h1>
+  <PostList posts={posts} />
+</Base>
+<style>
+  small { font-size: 0.9rem; font-weight: 400; }
+</style>

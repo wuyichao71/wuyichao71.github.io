@@ -1,0 +1,19 @@
+---
+import Home from '../../components/Home.astro';
+import { SITE } from '../../consts';
+import { getPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const total = Math.ceil(posts.length / SITE.pageSize);
+  return Array.from({ length: Math.max(0, total - 1) }, (_, i) => {
+    const page = i + 2;
+    return {
+      params: { page: String(page) },
+      props: { posts: posts.slice((page - 1) * SITE.pageSize, page * SITE.pageSize), current: page, total },
+    };
+  });
+}
+const { posts, current, total } = Astro.props;
+---
+<Home posts={posts} current={current} total={total} />

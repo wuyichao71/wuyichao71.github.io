@@ -1,0 +1,20 @@
+---
+import { formatDate, readingMinutes, termSlug, type Post } from '../lib/posts';
+interface Props { post: Post; showTags?: boolean }
+const { post, showTags = true } = Astro.props;
+const { date, categories, tags } = post.data;
+---
+<div class="meta">
+  <time datetime={date.toISOString()}>{formatDate(date)}</time>
+  <span>· {readingMinutes(post)} 分钟</span>
+  {categories.map((c) => <span>· <a href={`/categories/${termSlug(c)}/`}>{c}</a></span>)}
+  {showTags && tags.length > 0 && (
+    <span class="tags">{tags.map((t) => <a class="chip" href={`/tags/${termSlug(t)}/`}>#{t}</a>)}</span>
+  )}
+</div>
+<style>
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.45rem; color: var(--muted); font-size: 0.88rem; }
+  .meta > span > a { color: var(--muted); }
+  .meta > span > a:hover { color: var(--accent); }
+  .tags { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; margin-left: 0.2rem; }
+</style>

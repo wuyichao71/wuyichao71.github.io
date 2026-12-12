@@ -1,0 +1,18 @@
+---
+import { getCollection, render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import Base from '../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((page) => ({ params: { page: page.id }, props: { page } }));
+}
+const { page } = Astro.props;
+const { Content } = await render(page);
+const titles: Record<string, string> = { about: '关于', projects: '项目', schedule: '日程' };
+const title = titles[page.id] ?? page.data.title;
+---
+<Base title={title}>
+  <h1 class="page-title">{title}</h1>
+  <div class="prose"><Content /></div>
+</Base>

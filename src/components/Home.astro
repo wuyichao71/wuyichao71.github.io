@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from './PostList.astro';
+import Pagination from './Pagination.astro';
+import type { Post } from '../lib/posts';
+interface Props { posts: Post[]; current: number; total: number }
+const { posts, current, total } = Astro.props;
+---
+<Base title={current > 1 ? `第 ${current} 页` : undefined}>
+  {current === 1 && (
+    <section class="intro">
+      <p>你好，我是吴益超（hapo），计算生物物理方向的博士。这里记录分子模拟、计算机与数学的学习笔记。</p>
+    </section>
+  )}
+  <PostList posts={posts} />
+  <Pagination current={current} total={total} />
+</Base>
+<style>
+  .intro { padding: 1.8rem 0 0.4rem; color: var(--muted); }
+  .intro p { margin: 0; }
+</style>

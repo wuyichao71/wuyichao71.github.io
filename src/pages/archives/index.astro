@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { formatDate, getPosts, postUrl } from '../../lib/posts';
+const posts = await getPosts();
+const byYear = Map.groupBy(posts, (p) => p.data.date.getUTCFullYear());
+---
+<Base title="归档">
+  <h1 class="page-title">归档 <small class="muted">共 {posts.length} 篇</small></h1>
+  {[...byYear].map(([year, list]) => (
+    <section id={`y${year}`}>
+      <h2>{year}</h2>
+      <ul>
+        {list.map((p) => (
+          <li><time class="muted">{formatDate(p.data.date).slice(5)}</time><a href={postUrl(p)}>{p.data.title}</a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
+<style>
+  small { font-size: 0.9rem; font-weight: 400; }
+  h2 { font-size: 1.2rem; margin: 1.8rem 0 0.4rem; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { display: flex; gap: 1rem; padding: 0.3rem 0; }
+  time { font-variant-numeric: tabular-nums; flex: none; }
+</style>

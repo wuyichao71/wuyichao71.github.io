@@ -1,0 +1,20 @@
+---
+// Keep old Hexo archive URLs working: /archives/2023/, /archives/2023/02/, /archives/page/2/
+import Redirect from '../../components/Redirect.astro';
+import { SITE } from '../../consts';
+import { dateParts, getPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const paths = new Map<string, string>();
+  for (const p of posts) {
+    const { year, month } = dateParts(p.data.date);
+    paths.set(year, `/archives/#y${year}`);
+    paths.set(`${year}/${month}`, `/archives/#y${year}`);
+  }
+  for (let n = 2; n <= Math.ceil(posts.length / SITE.pageSize) + 1; n++) paths.set(`page/${n}`, '/archives/');
+  return [...paths].map(([legacy, to]) => ({ params: { legacy }, props: { to } }));
+}
+const { to } = Astro.props;
+---
+<Redirect to={to} />
