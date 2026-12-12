@@ -1,7 +1,7 @@
 export const SITE = {
   title: "Hapo's blog",
-  description: '吴益超的个人博客：分子模拟、计算机与数学笔记',
-  author: 'Yichao Wu (hapo)',
+  description: 'hapo 的个人博客：分子模拟、计算机与数学笔记',
+  author: 'hapo',
   lang: 'zh-CN',
   pageSize: 8,
 };

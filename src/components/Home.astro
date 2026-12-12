@@ -9,7 +9,7 @@ const { posts, current, total } = Astro.props;
 <Base title={current > 1 ? `第 ${current} 页` : undefined}>
   {current === 1 && (
     <section class="intro">
-      <p>你好，我是吴益超（hapo），计算生物物理方向的博士。这里记录分子模拟、计算机与数学的学习笔记。</p>
+      <p>你好，我是 hapo，计算生物物理方向的博士。这里记录分子模拟、计算机与数学的学习笔记。</p>
     </section>
   )}
   <PostList posts={posts} />
