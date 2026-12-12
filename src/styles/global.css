@@ -90,3 +90,10 @@ pre:hover .copy-btn, .copy-btn:focus { opacity: 1; }
 }
 .chip:hover { text-decoration: none; filter: brightness(0.95); }
 .page-title { font-size: 1.6rem; margin: 2.2rem 0 1.2rem; line-height: 1.3; }
+
+.wip {
+  display: inline-block; font-size: 0.72rem; font-weight: 500; line-height: 1.5;
+  padding: 0 0.45em; margin: 0 0.15em; vertical-align: 0.1em;
+  border: 1px solid currentColor; border-radius: 4px; color: #c2410c;
+}
+:root[data-theme='dark'] .wip { color: #fb923c; }
