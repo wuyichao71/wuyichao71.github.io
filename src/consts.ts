@@ -18,6 +18,7 @@ export const NAV = [
 
 export const SOCIAL = [
   { href: 'https://github.com/wuyichao71', label: 'GitHub' },
+  { href: 'https://scholar.google.com/citations?user=obrvvz0AAAAJ', label: 'Google Scholar' },
   { href: 'mailto:wuyichao71@126.com', label: 'Email' },
   { href: '/rss.xml', label: 'RSS' },
 ];
