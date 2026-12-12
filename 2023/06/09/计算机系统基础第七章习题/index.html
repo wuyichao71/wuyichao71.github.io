@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>计算机系统基础第七章习题 | Hapo&#39;s blog</title><meta name="description" content="第七章 1. CPU的控制流 : CPU所执行的指令的地址序列 正常控制流 : 通过按指令存放的顺序和跳转到由转移类指令指出的转移目标处执行得到的控制流 异常控制流 : 由于某些特殊情况引起用户程序的正常执行被打断所形成的意外控制流"><meta name="author" content="Yichao Wu (hapo)"><link rel="canonical" href="https://wuyichao71.github.io/2023/06/09/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E7%AC%AC%E4%B8%83%E7%AB%A0%E4%B9%A0%E9%A2%98/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Hapo's blog" href="/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="article"><meta property="og:title" content="计算机系统基础第七章习题"><meta property="og:description" content="第七章 1. CPU的控制流 : CPU所执行的指令的地址序列 正常控制流 : 通过按指令存放的顺序和跳转到由转移类指令指出的转移目标处执行得到的控制流 异常控制流 : 由于某些特殊情况引起用户程序的正常执行被打断所形成的意外控制流"><meta property="og:url" content="https://wuyichao71.github.io/2023/06/09/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E7%AC%AC%E4%B8%83%E7%AB%A0%E4%B9%A0%E9%A2%98/"><meta property="og:site_name" content="Hapo's blog"><meta name="theme-color" content="#fdfdfc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)"><script>
+      document.documentElement.dataset.theme =
+        localStorage.getItem('theme') ??
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script><link rel="stylesheet" href="/_astro/katex.Cp-YI5mj.css"><link rel="stylesheet" href="/_astro/Base.vlBeQxSb.css"><style>.meta[data-astro-cid-vk7tuqbn]{color:var(--muted);flex-wrap:wrap;align-items:center;gap:.15rem .45rem;font-size:.88rem;display:flex}.meta[data-astro-cid-vk7tuqbn]>span[data-astro-cid-vk7tuqbn]>a[data-astro-cid-vk7tuqbn]{color:var(--muted)}.meta[data-astro-cid-vk7tuqbn]>span[data-astro-cid-vk7tuqbn]>a[data-astro-cid-vk7tuqbn]:hover{color:var(--accent)}.tags[data-astro-cid-vk7tuqbn]{flex-wrap:wrap;gap:.3rem;margin-left:.2rem;display:inline-flex}
+.toc[data-astro-cid-7k3pnqyz]{border:1px solid var(--border);border-radius:8px;margin:0 0 2rem;padding:.7rem 1rem;font-size:.9rem}summary[data-astro-cid-7k3pnqyz]{cursor:pointer;color:var(--muted);font-weight:600}ol[data-astro-cid-7k3pnqyz]{margin:.5rem 0 0;padding:0;list-style:none}li[data-astro-cid-7k3pnqyz]{padding-left:calc(var(--indent) * 1.1rem);line-height:1.7}a[data-astro-cid-7k3pnqyz]{color:var(--fg)}a[data-astro-cid-7k3pnqyz]:hover{color:var(--accent)}@media (width>=1280px){.toc[data-astro-cid-7k3pnqyz]{top:8rem;left:calc(50% + var(--max) / 2 + 1.5rem);border:0;width:15rem;max-height:calc(100vh - 10rem);padding:0;position:fixed;overflow-y:auto}.toc[data-astro-cid-7k3pnqyz] summary[data-astro-cid-7k3pnqyz]{pointer-events:none;list-style:none}.toc[data-astro-cid-7k3pnqyz] summary[data-astro-cid-7k3pnqyz]::-webkit-details-marker{display:none}a[data-astro-cid-7k3pnqyz].active{color:var(--accent);font-weight:600}}.post[data-astro-cid-yuursof3] header[data-astro-cid-yuursof3]{margin:2.2rem 0 1.6rem}h1[data-astro-cid-yuursof3]{margin:0 0 .5rem;font-size:1.85rem;line-height:1.3}.adjacent[data-astro-cid-yuursof3]{border-top:1px solid var(--border);grid-template-columns:1fr 1fr;gap:1rem;margin-top:3rem;padding-top:1.2rem;display:grid}.adjacent[data-astro-cid-yuursof3] a[data-astro-cid-yuursof3]{color:var(--fg);flex-direction:column;display:flex}.adjacent[data-astro-cid-yuursof3] a[data-astro-cid-yuursof3]:hover{color:var(--accent);text-decoration:none}.adjacent[data-astro-cid-yuursof3] small[data-astro-cid-yuursof3]{color:var(--muted)}.adjacent[data-astro-cid-yuursof3] .older[data-astro-cid-yuursof3]{text-align:right}
+</style></head><body><header class="site-header" data-astro-cid-nen7h5rs><div class="container bar" data-astro-cid-nen7h5rs><a class="brand" href="/" data-astro-cid-nen7h5rs>Hapo&#39;s blog</a><div class="right" data-astro-cid-nen7h5rs><a class="icon" href="/search/" aria-label="搜索" title="搜索" data-astro-cid-nen7h5rs><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-nen7h5rs><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-nen7h5rs></circle><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-nen7h5rs></path></svg></a><button id="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色模式" data-astro-cid-l6lhmie6><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><circle cx="12" cy="12" r="4.5" fill="currentColor" data-astro-cid-l6lhmie6></circle><g stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-l6lhmie6><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" data-astro-cid-l6lhmie6></path></g></svg><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><path fill="currentColor" d="M20.7 14.6A8.5 8.5 0 0 1 9.4 3.3a8.5 8.5 0 1 0 11.3 11.3z" data-astro-cid-l6lhmie6></path></svg></button><script type="module">document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let e=document.documentElement.dataset.theme===`dark`?`light`:`dark`;document.documentElement.dataset.theme=e,localStorage.setItem(`theme`,e)});</script></div></div><nav class="container" aria-label="主导航" data-astro-cid-nen7h5rs><ul data-astro-cid-nen7h5rs><li data-astro-cid-nen7h5rs><a href="/" data-astro-cid-nen7h5rs>首页</a></li><li data-astro-cid-nen7h5rs><a href="/archives/" data-astro-cid-nen7h5rs>归档</a></li><li data-astro-cid-nen7h5rs><a href="/categories/" data-astro-cid-nen7h5rs>分类</a></li><li data-astro-cid-nen7h5rs><a href="/tags/" data-astro-cid-nen7h5rs>标签</a></li><li data-astro-cid-nen7h5rs><a href="/projects/" data-astro-cid-nen7h5rs>项目</a></li><li data-astro-cid-nen7h5rs><a href="/schedule/" data-astro-cid-nen7h5rs>日程</a></li><li data-astro-cid-nen7h5rs><a href="/about/" data-astro-cid-nen7h5rs>关于</a></li></ul></nav></header><main class="container"><article class="post" data-pagefind-body data-astro-cid-yuursof3><header data-astro-cid-yuursof3><h1 data-pagefind-meta="title" data-astro-cid-yuursof3>计算机系统基础第七章习题</h1><div class="meta" data-astro-cid-vk7tuqbn><time datetime="2023-06-09T11:29:00.000Z" data-astro-cid-vk7tuqbn>2023-06-09</time><span data-astro-cid-vk7tuqbn>· 7 分钟</span><span data-astro-cid-vk7tuqbn>· <a href="/categories/计算机/" data-astro-cid-vk7tuqbn>计算机</a></span><span class="tags" data-astro-cid-vk7tuqbn><a class="chip" href="/tags/计算机系统基础/" data-astro-cid-vk7tuqbn>#计算机系统基础</a></span></div></header><details class="toc" open data-astro-cid-7k3pnqyz><summary data-astro-cid-7k3pnqyz>目录</summary><ol data-astro-cid-7k3pnqyz><li style="--indent:0" data-astro-cid-7k3pnqyz><a href="#第七章" data-astro-cid-7k3pnqyz>第七章</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#1" data-astro-cid-7k3pnqyz>1.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#2" data-astro-cid-7k3pnqyz>2.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#3" data-astro-cid-7k3pnqyz>3.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#4" data-astro-cid-7k3pnqyz>4.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#5" data-astro-cid-7k3pnqyz>5.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#6" data-astro-cid-7k3pnqyz>6.</a></li></ol></details><script type="module">var e=new Map([...document.querySelectorAll(`.toc a`)].map(e=>[decodeURIComponent(e.hash.slice(1)),e])),t=new IntersectionObserver(t=>{for(let n of t)n.isIntersecting&&(e.forEach(e=>e.classList.remove(`active`)),e.get(n.target.id)?.classList.add(`active`))},{rootMargin:`0px 0px -75% 0px`});e.forEach((e,n)=>{let r=document.getElementById(n);r&&t.observe(r)});</script><div class="prose" data-astro-cid-yuursof3><h1 id="第七章">第七章</h1>
+<h2 id="1">1.</h2>
+<p><strong>CPU的控制流</strong>: CPU所执行的指令的地址序列<br>
+<strong>正常控制流</strong>: 通过按指令存放的顺序和跳转到由转移类指令指出的转移目标处执行得到的控制流<br>
+<strong>异常控制流</strong>: 由于某些特殊情况引起用户程序的正常执行被打断所形成的意外控制流</p>
+<!--more-->
+<p><strong>进程</strong>: 一个具有一定独立功能的程序关于某个数据集合的一次运行活动<br>
+<strong>逻辑控制流</strong>: 指令执行过程中形成的确定的指令执行地址序列<br>
+<strong>物理控制流</strong>: 由多个进程的逻辑控制流轮流使用处理器组成的控制流<br>
+<strong>并发(concurrency)</strong>: 不同进程的逻辑控制流在时间上交错或重叠的情况<br>
+<strong>并行(parallelism)</strong>: 两个同时执行的进程的逻辑控制流<br>
+<strong>多任务</strong>: 一段时间内会有多个不同的进程在系统中运行<br>
+<strong>时间片</strong>: 连续执行同一个进程的时间段<br>
+<strong>进程的上下文</strong>: 进程的物理实体(代码和数据等)和支持进程运行的环境合称为进程的上下文<br>
+<strong>系统级上下文</strong>: 由进程标识信息、进程现场信息、进程控制信息和系统内核栈等组成的内核空间信息<br>
+<strong>用户级上下文</strong>: 由用户进程的程序块、数据块、运行时的堆和用户栈(统称为用户堆栈)等组成的用户空间信息<br>
+<strong>寄存器上下文</strong>: 处理器中各个寄存器的内容<br>
+<strong>进程控制信息</strong>: 包含各种内核数据结构, 例如, 记录有关进程信息的进程表、页表、打开文件列表等<br>
+<strong>上下文切换</strong>: 实现不同进程中指令交替执行的机制<br>
+<strong>内核空间</strong>: 内核虚拟存储空间<br>
+<strong>用户空间</strong>: 用户虚拟存储空间<br>
+<strong>内核控制路径</strong>: 异常或中断发生时正在运行的当前进程在内核态执行一个独立的指令序列<br>
+<strong>异常处理程序</strong>: 处理异常事件的程序<br>
+<strong>中断服务程序</strong>: 处理中断事件的程序<br>
+<strong>故障(fault)</strong>: 引起故障的指令在执行过程中CPU检测到的一类于指令执行相关的意外事件<br>
+<strong>陷阱(trap)</strong>: 是预先安排的一种”异常”事件<br>
+<strong>陷阱指令</strong>: 当执行到陷阱指令时, CPU就调出特定的程序进行相应的处理, 处理结束后返回到陷阱指令的下一条指令执行<br>
+<strong>终止(abort)</strong>: 终止发生问题的进程<br>
+<strong>中断请求信号</strong>: 外部I/O设备通过特定的中断请求信号线向CPU提出中断请求<br>
+<strong>中断响应周期</strong>: 在中断响应周期中, CPU现将当前PC值和当前的及其状态保存到栈中, 并设置”关中断”状态, 然后, 从数据总线读取中断类型号, 根据中断类型号跳转到对应的终端服务程序执行<br>
+<strong>中断类型号</strong>: 决定对应的中断服务程序的类型号<br>
+<strong>开中断/关中断</strong>: 中断允许位为1/0<br>
+<strong>可屏蔽中断</strong>: 通过可屏蔽中断请求线INTR向CPU进行请求的中断<br>
+<strong>不可屏蔽中断</strong>: 通过专门的不可屏蔽中断请求线NMI向CPU发出中断请求<br>
+<strong>断点</strong>: 由外部I/O设备请求处理器进行的一种信号, 它不是由当前执行的指令引起的<br>
+<strong>程序状态字寄存器</strong>: 一个存放状态信息的寄存器<br>
+<strong>程序状态字</strong>: 存放在程序状态字寄存器中的信息<br>
+<strong>向量可断方式</strong>: 硬件识别方式<br>
+<strong>中断向量</strong>: 异常或中断处理程序的首地址<br>
+<strong>中断向量表</strong>: 所有中断向量存放的一个表<br>
+<strong>异常/中断查询程序</strong>: 操作系统中一个统一的异常或中断查询程序<br>
+<strong>中断描述符表</strong>: 操作系统内核中的一个表, 记录了异常处理程序或中断服务程序的入口地址<br>
+<strong>I/O中断</strong>: 由I/O外设发出的中断请求<br>
+<strong>时钟中断</strong>: 由某个时钟产生的中断请求, 告知要给固定的时间间隔到<br>
+<strong>处理器中断</strong>: 多处理器系统中其他处理器发出的中断请求<br>
+<strong>现场信息</strong>: 在内核栈中保存各寄存器的内容<br>
+<strong>中断服务程序</strong>: 执行中断响应过程的程序<br>
+<strong>中断服务例程</strong>: 处理对应中断的例程<br>
+<strong>系统调用</strong>: 是一种特殊的”异常事件”, 是操作系统为用户程序提供服务的手段<br>
+<strong>系统调用号</strong>: 用来确定系统调用跳转表中的偏移量<br>
+<strong>系统调用处理程序</strong>: 是一个系统调用的统一入口<br>
+<strong>系统调用服务例程</strong>: 执行系统调用处理程序后产生的例程</p>
+<h2 id="2">2.</h2>
+<p>(1) 异常和中断<br>
+(2) 程序就是代码和数据的集合, 程序的代码是一个机器指令序列, 因而程序是一种静态的概念. 进程是程序的一次运行, 是一个具有一定独立功能的程序关于某个数据集合的一次运行活动, 因而进程具有动态的含义.<br>
+(3) 一个独立的逻辑控制流和一个私有的虚拟地址空间. 每个进程拥有一个独立的逻辑控制流, 使得程序员以为自己的程序在执行过程中独占使用处理器; 每个进程拥有一个私有的虚拟地址空间, 使得程序员以为自己的程序在执行过程中独占存储器.<br>
+(4) 异常控制流的机制: 进程与进程上下文切换, 异常的类型、异常的捕获和处理、中断的捕获和处理, 系统调用的实现机制等.<br>
+(5) 1.将当前处理器的寄存器上下文保存到当前进程的系统级上下文的现场信息中; 2.将新进程系统级上下文中的现场信息作为新的寄存器上下文恢复到处理器的各个寄存器中; 3.将控制转移到新进程执行.<br>
+(6) 进程用户空间有4个区域(私有的只读代码区和已初始化数据区、共享的代码区和数据区)被映射到普通文件中的对象: 只读代码区域(.text)和已初始化数据区域(.data)与可执行文件中私有的写时拷贝对象进行映射; 共享库的数据区域和代码区域与共享库文件中的共享对象分别进行映射. 除了上述区域外, 未初始化数据(.bss)、栈和堆这三个区域都是私有的、请求零的页面. 映射到匿名文件.<br>
+(7) 保护断点和程序状态、关中断、识别异常和中断时间并转到相应处理程序执行.<br>
+(8) 陷阱机制<br>
+(9) 断点和程序状态<br>
+(10) 各寄存器的内容<br>
+(11) 从C语言编程者角度来看, 系统级函数在形式上与普通的应用编程接口(API)以及普通的C语言函数没有差别. 但是, 实际上它们在机器级代码的具体实现上是不同的. 例如, 在IA-32+Linux中, 普通函数(包括API)使用CALL指令来实现过程调用, 而系统调用则使用陷阱指令(如int $0x80或sysenter)来实现. 对于过程调用, 执行CALL指令前后, 处理器一直在用户态下执行指令, 因此, 所执行的指令是受限的, 所能访问的存储空间也是受限的; 而对于系统调用, 一旦执行了发出系统调用的陷阱指令, 处理器就从用户态转到内核态下运行, 此时, CPU可以执行特权指令并访问内核空间.<br>
+(12) 中断向量表: 高16位是段地址, 低16位是偏移地址; 中断描述符表: 类型(向量)号、助记符、含义、事件源.</p>
+<h2 id="3">3.</h2>
+<p>全都是</p>
+<h2 id="4">4.</h2>
+<p>(1) 可能<br>
+(2)<br>
+第1条指令: 可能会发生页故障, 是可恢复的, 因为代码运行在0x8048000, 而访问的数据处于0x80497d0, 不处于同一页, 因此可能发生缺页, 图为7.10.<br>
+第2条指令: 可能会发生页故障, 是可恢复的, 因为k处于0x804a324, 处于一个新的页, 可能发生缺页.<br>
+第6条指令: 不会发生缺页.<br>
+第7条指令: 可能发生页故障, 可能无法恢复, 因为可能会跨越到别的区域中, 图为7.13.<br>
+(3) 会发生除0故障, 不能恢复.</p>
+<h2 id="5">5.</h2>
+<p>(1) 用户态, 因为还未触发陷阱指令, 内核态<br>
+(2) 是, 系统门, 128, P=1; DPL=3: TYPE=1111B, 基地址=0H: 限界=FFFFH; G=1; S=1; TYPE=10; DPL=0; D=1; P=1<br>
+(3) 执行IDT0, 细节略, 异常处理完成后转入abort例程终止故障的进程.</p>
+<h2 id="6">6.</h2>
+<p>IA-32: 检测异常和中断, 确定异常/中断类型.<br>
+Linux: 保存各寄存器的内容, 用C函数进行具体的异常处理, 恢复各个寄存器.</p></div></article><nav class="adjacent" aria-label="相邻文章" data-astro-cid-yuursof3><a href="/2023/06/13/计算机系统基础第八章习题/" data-astro-cid-yuursof3><small data-astro-cid-yuursof3>← 较新</small><span data-astro-cid-yuursof3>计算机系统基础第八章习题</span></a><a class="older" href="/2023/05/31/计算机系统基础第六章习题/" data-astro-cid-yuursof3><small data-astro-cid-yuursof3>较早 →</small><span data-astro-cid-yuursof3>计算机系统基础第六章习题</span></a></nav></main><footer class="container" data-astro-cid-jo6i4kqk><p data-astro-cid-jo6i4kqk><a href="https://github.com/wuyichao71" data-astro-cid-jo6i4kqk>GitHub</a> · <a href="mailto:wuyichao71@126.com" data-astro-cid-jo6i4kqk>Email</a> · <a href="/rss.xml" data-astro-cid-jo6i4kqk>RSS</a></p><p class="muted" data-astro-cid-jo6i4kqk>© 2022–2026 Yichao Wu (hapo) · 内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" data-astro-cid-jo6i4kqk>CC BY-NC-SA 4.0</a> 许可</p></footer></body></html><script type="module">for(let e of document.querySelectorAll(`.prose pre`)){let t=document.createElement(`button`);t.className=`copy-btn`,t.type=`button`,t.textContent=`复制`,t.addEventListener(`click`,async()=>{await navigator.clipboard.writeText(e.querySelector(`code`)?.innerText??``),t.textContent=`已复制`,setTimeout(()=>t.textContent=`复制`,1500)}),e.append(t)}</script>

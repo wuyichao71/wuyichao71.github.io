@@ -1,482 +1,128 @@
-<!DOCTYPE html>
-<html lang="cn">
-<head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
-<meta name="theme-color" content="#222">
-<meta name="generator" content="Hexo 7.3.0">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
-  <link rel="mask-icon" href="/images/logo.svg" color="#222">
-
-<link rel="stylesheet" href="/css/main.css">
-
-
-<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
-
-<script id="hexo-configurations">
-    var NexT = window.NexT || {};
-    var CONFIG = {"hostname":"wuyichao71.github.io","root":"/","scheme":"Muse","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"always","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.xml"};
-  </script>
-
-  <meta name="description" content="写这个是因为每次用的时候发现都忘记了，甚至不知道网页在哪，每次都要在一堆链接中反复点击，宛如蒙特卡洛模拟，有时候甚至还找不到想要的网站。因此我现在就把使用modeller补全缺失残基的网页放在这里。   我们以4GNX为例进行补全。首先4GNX在PDB中是个二聚体结构，我们只需要其中的一半的信息，所以我们删除了X，Y，Z和L链，改文件命名为4gnx_half.pdb。之后我们需要得到pdb中的序列">
-<meta property="og:type" content="article">
-<meta property="og:title" content="使用Modeller补缺失残基">
-<meta property="og:url" content="https://wuyichao71.github.io/2022/12/08/%E4%BD%BF%E7%94%A8Modeller%E8%A1%A5%E7%BC%BA%E5%A4%B1%E6%AE%8B%E5%9F%BA/index.html">
-<meta property="og:site_name" content="Hapo&#39;s blog">
-<meta property="og:description" content="写这个是因为每次用的时候发现都忘记了，甚至不知道网页在哪，每次都要在一堆链接中反复点击，宛如蒙特卡洛模拟，有时候甚至还找不到想要的网站。因此我现在就把使用modeller补全缺失残基的网页放在这里。   我们以4GNX为例进行补全。首先4GNX在PDB中是个二聚体结构，我们只需要其中的一半的信息，所以我们删除了X，Y，Z和L链，改文件命名为4gnx_half.pdb。之后我们需要得到pdb中的序列">
-<meta property="og:locale">
-<meta property="article:published_time" content="2022-12-07T18:19:31.000Z">
-<meta property="article:modified_time" content="2024-09-30T05:54:40.750Z">
-<meta property="article:author" content="hapo">
-<meta property="article:tag" content="pdb预处理">
-<meta name="twitter:card" content="summary">
-
-<link rel="canonical" href="https://wuyichao71.github.io/2022/12/08/%E4%BD%BF%E7%94%A8Modeller%E8%A1%A5%E7%BC%BA%E5%A4%B1%E6%AE%8B%E5%9F%BA/">
-
-
-<script id="page-configurations">
-  // https://hexo.io/docs/variables.html
-  CONFIG.page = {
-    sidebar: "",
-    isHome : false,
-    isPost : true,
-    lang   : 'cn'
-  };
-</script>
-
-  <title>使用Modeller补缺失残基 | Hapo's blog</title>
-  
-
-
-
-
-
-
-  <noscript>
-  <style>
-  .use-motion .brand,
-  .use-motion .menu-item,
-  .sidebar-inner,
-  .use-motion .post-block,
-  .use-motion .pagination,
-  .use-motion .comments,
-  .use-motion .post-header,
-  .use-motion .post-body,
-  .use-motion .collection-header { opacity: initial; }
-
-  .use-motion .site-title,
-  .use-motion .site-subtitle {
-    opacity: initial;
-    top: initial;
-  }
-
-  .use-motion .logo-line-before i { left: initial; }
-  .use-motion .logo-line-after i { right: initial; }
-  </style>
-</noscript>
-
-</head>
-
-<body itemscope itemtype="http://schema.org/WebPage">
-  <div class="container use-motion">
-    <div class="headband"></div>
-
-    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
-      <div class="header-inner"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="Navigationsleiste an/ausschalten">
-      <span class="toggle-line toggle-line-first"></span>
-      <span class="toggle-line toggle-line-middle"></span>
-      <span class="toggle-line toggle-line-last"></span>
-    </div>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <span class="logo-line-before"><i></i></span>
-      <h1 class="site-title">Hapo's blog</h1>
-      <span class="logo-line-after"><i></i></span>
-    </a>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger">
-        <i class="fa fa-search fa-fw fa-lg"></i>
-    </div>
-  </div>
-</div>
-
-
-
-
-<nav class="site-nav">
-  <ul id="menu" class="main-menu menu">
-        <li class="menu-item menu-item-主页">
-
-    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>主页</a>
-
-  </li>
-        <li class="menu-item menu-item-关于">
-
-    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
-
-  </li>
-        <li class="menu-item menu-item-标签">
-
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a>
-
-  </li>
-        <li class="menu-item menu-item-类别">
-
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>类别</a>
-
-  </li>
-        <li class="menu-item menu-item-归档">
-
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
-
-  </li>
-        <li class="menu-item menu-item-相册">
-
-    <a href="/gallery/" rel="section"><i class="fa fa-image fa-fw"></i>相册</a>
-
-  </li>
-        <li class="menu-item menu-item-日程表">
-
-    <a href="/schedule/" rel="section"><i class="fa fa-calendar fa-fw"></i>日程表</a>
-
-  </li>
-        <li class="menu-item menu-item-项目">
-
-    <a href="/projects/" rel="section"><i class="fa fa-sitemap fa-fw"></i>项目</a>
-
-  </li>
-      <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Suche
-        </a>
-      </li>
-  </ul>
-</nav>
-
-
-
-  <div class="search-pop-overlay">
-    <div class="popup search-popup">
-        <div class="search-header">
-  <span class="search-icon">
-    <i class="fa fa-search"></i>
-  </span>
-  <div class="search-input-container">
-    <input autocomplete="off" autocapitalize="off"
-           placeholder="Suche..." spellcheck="false"
-           type="search" class="search-input">
-  </div>
-  <span class="popup-btn-close">
-    <i class="fa fa-times-circle"></i>
-  </span>
-</div>
-<div id="search-result">
-  <div id="no-result">
-    <i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>
-  </div>
-</div>
-
-    </div>
-  </div>
-
-</div>
-    </header>
-
-    
-  <div class="back-to-top">
-    <i class="fa fa-arrow-up"></i>
-    <span>0%</span>
-  </div>
-
-
-    <main class="main">
-      <div class="main-inner">
-        <div class="content-wrap">
-          
-
-          <div class="content post posts-expand">
-            
-
-    
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="cn">
-    <link itemprop="mainEntityOfPage" href="https://wuyichao71.github.io/2022/12/08/%E4%BD%BF%E7%94%A8Modeller%E8%A1%A5%E7%BC%BA%E5%A4%B1%E6%AE%8B%E5%9F%BA/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.jpg">
-      <meta itemprop="name" content="hapo">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Hapo's blog">
-    </span>
-      <header class="post-header">
-        <h1 class="post-title" itemprop="name headline">
-          使用Modeller补缺失残基
-        </h1>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">Veröffentlicht am</span>
-
-              <time title="Erstellt: 2022-12-08 03:19:31" itemprop="dateCreated datePublished" datetime="2022-12-08T03:19:31+09:00">2022-12-08</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">Bearbeitet am</span>
-                <time title="Geändert am: 2024-09-30 14:54:40" itemprop="dateModified" datetime="2024-09-30T14:54:40+09:00">2024-09-30</time>
-              </span>
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-folder"></i>
-              </span>
-              <span class="post-meta-item-text">in</span>
-                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                  <a href="/categories/%E5%88%86%E5%AD%90%E6%A8%A1%E6%8B%9F/" itemprop="url" rel="index"><span itemprop="name">分子模拟</span></a>
-                </span>
-            </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-        <p>写这个是因为每次用的时候发现都忘记了，甚至不知道网页在哪，每次都要在一堆链接中反复点击，宛如蒙特卡洛模拟，有时候甚至还找不到想要的网站。因此我现在就把<a target="_blank" rel="noopener" href="https://salilab.org/modeller/wiki/Missing_residues">使用modeller补全缺失残基</a>的网页放在这里。  </p>
-<p>我们以<a target="_blank" rel="noopener" href="https://files.rcsb.org/download/4GNX.pdb">4GNX</a>为例进行补全。首先4GNX在PDB中是个二聚体结构，我们只需要其中的一半的信息，所以我们删除了X，Y，Z和L链，改文件命名为<code>4gnx_half.pdb</code>。之后我们需要得到pdb中的序列信息。但是modeller只会得到存在的残基的序列。对于中间缺失的残基，虽然pdb文件的<code>REMARK 465</code>中记录了缺失的残基序号和类型，pdb文件中的<code>SEQRES</code>也记录了生物分子的序列信息，但是modeller并不会帮你从pdb中提取出来在序列上补充上，因为modeller认为这部分信息是不可靠的。并且有的经过处理的pdb甚至会丢失这些信息。  </p>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>使用Modeller补缺失残基 | Hapo&#39;s blog</title><meta name="description" content="写这个是因为每次用的时候发现都忘记了，甚至不知道网页在哪，每次都要在一堆链接中反复点击，宛如蒙特卡洛模拟，有时候甚至还找不到想要的网站。因此我现在就把使用modeller补全缺失残基的网页放在这里。 我们以4GNX为例进行补全。首先4GNX在PDB中是个二聚体结构，我们只需要其中…"><meta name="author" content="Yichao Wu (hapo)"><link rel="canonical" href="https://wuyichao71.github.io/2022/12/08/%E4%BD%BF%E7%94%A8Modeller%E8%A1%A5%E7%BC%BA%E5%A4%B1%E6%AE%8B%E5%9F%BA/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Hapo's blog" href="/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="article"><meta property="og:title" content="使用Modeller补缺失残基"><meta property="og:description" content="写这个是因为每次用的时候发现都忘记了，甚至不知道网页在哪，每次都要在一堆链接中反复点击，宛如蒙特卡洛模拟，有时候甚至还找不到想要的网站。因此我现在就把使用modeller补全缺失残基的网页放在这里。 我们以4GNX为例进行补全。首先4GNX在PDB中是个二聚体结构，我们只需要其中…"><meta property="og:url" content="https://wuyichao71.github.io/2022/12/08/%E4%BD%BF%E7%94%A8Modeller%E8%A1%A5%E7%BC%BA%E5%A4%B1%E6%AE%8B%E5%9F%BA/"><meta property="og:site_name" content="Hapo's blog"><meta name="theme-color" content="#fdfdfc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)"><script>
+      document.documentElement.dataset.theme =
+        localStorage.getItem('theme') ??
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script><link rel="stylesheet" href="/_astro/katex.Cp-YI5mj.css"><link rel="stylesheet" href="/_astro/Base.vlBeQxSb.css"><style>.meta[data-astro-cid-vk7tuqbn]{color:var(--muted);flex-wrap:wrap;align-items:center;gap:.15rem .45rem;font-size:.88rem;display:flex}.meta[data-astro-cid-vk7tuqbn]>span[data-astro-cid-vk7tuqbn]>a[data-astro-cid-vk7tuqbn]{color:var(--muted)}.meta[data-astro-cid-vk7tuqbn]>span[data-astro-cid-vk7tuqbn]>a[data-astro-cid-vk7tuqbn]:hover{color:var(--accent)}.tags[data-astro-cid-vk7tuqbn]{flex-wrap:wrap;gap:.3rem;margin-left:.2rem;display:inline-flex}
+.toc[data-astro-cid-7k3pnqyz]{border:1px solid var(--border);border-radius:8px;margin:0 0 2rem;padding:.7rem 1rem;font-size:.9rem}summary[data-astro-cid-7k3pnqyz]{cursor:pointer;color:var(--muted);font-weight:600}ol[data-astro-cid-7k3pnqyz]{margin:.5rem 0 0;padding:0;list-style:none}li[data-astro-cid-7k3pnqyz]{padding-left:calc(var(--indent) * 1.1rem);line-height:1.7}a[data-astro-cid-7k3pnqyz]{color:var(--fg)}a[data-astro-cid-7k3pnqyz]:hover{color:var(--accent)}@media (width>=1280px){.toc[data-astro-cid-7k3pnqyz]{top:8rem;left:calc(50% + var(--max) / 2 + 1.5rem);border:0;width:15rem;max-height:calc(100vh - 10rem);padding:0;position:fixed;overflow-y:auto}.toc[data-astro-cid-7k3pnqyz] summary[data-astro-cid-7k3pnqyz]{pointer-events:none;list-style:none}.toc[data-astro-cid-7k3pnqyz] summary[data-astro-cid-7k3pnqyz]::-webkit-details-marker{display:none}a[data-astro-cid-7k3pnqyz].active{color:var(--accent);font-weight:600}}.post[data-astro-cid-yuursof3] header[data-astro-cid-yuursof3]{margin:2.2rem 0 1.6rem}h1[data-astro-cid-yuursof3]{margin:0 0 .5rem;font-size:1.85rem;line-height:1.3}.adjacent[data-astro-cid-yuursof3]{border-top:1px solid var(--border);grid-template-columns:1fr 1fr;gap:1rem;margin-top:3rem;padding-top:1.2rem;display:grid}.adjacent[data-astro-cid-yuursof3] a[data-astro-cid-yuursof3]{color:var(--fg);flex-direction:column;display:flex}.adjacent[data-astro-cid-yuursof3] a[data-astro-cid-yuursof3]:hover{color:var(--accent);text-decoration:none}.adjacent[data-astro-cid-yuursof3] small[data-astro-cid-yuursof3]{color:var(--muted)}.adjacent[data-astro-cid-yuursof3] .older[data-astro-cid-yuursof3]{text-align:right}
+</style></head><body><header class="site-header" data-astro-cid-nen7h5rs><div class="container bar" data-astro-cid-nen7h5rs><a class="brand" href="/" data-astro-cid-nen7h5rs>Hapo&#39;s blog</a><div class="right" data-astro-cid-nen7h5rs><a class="icon" href="/search/" aria-label="搜索" title="搜索" data-astro-cid-nen7h5rs><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-nen7h5rs><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-nen7h5rs></circle><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-nen7h5rs></path></svg></a><button id="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色模式" data-astro-cid-l6lhmie6><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><circle cx="12" cy="12" r="4.5" fill="currentColor" data-astro-cid-l6lhmie6></circle><g stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-l6lhmie6><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" data-astro-cid-l6lhmie6></path></g></svg><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><path fill="currentColor" d="M20.7 14.6A8.5 8.5 0 0 1 9.4 3.3a8.5 8.5 0 1 0 11.3 11.3z" data-astro-cid-l6lhmie6></path></svg></button><script type="module">document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let e=document.documentElement.dataset.theme===`dark`?`light`:`dark`;document.documentElement.dataset.theme=e,localStorage.setItem(`theme`,e)});</script></div></div><nav class="container" aria-label="主导航" data-astro-cid-nen7h5rs><ul data-astro-cid-nen7h5rs><li data-astro-cid-nen7h5rs><a href="/" data-astro-cid-nen7h5rs>首页</a></li><li data-astro-cid-nen7h5rs><a href="/archives/" data-astro-cid-nen7h5rs>归档</a></li><li data-astro-cid-nen7h5rs><a href="/categories/" data-astro-cid-nen7h5rs>分类</a></li><li data-astro-cid-nen7h5rs><a href="/tags/" data-astro-cid-nen7h5rs>标签</a></li><li data-astro-cid-nen7h5rs><a href="/projects/" data-astro-cid-nen7h5rs>项目</a></li><li data-astro-cid-nen7h5rs><a href="/schedule/" data-astro-cid-nen7h5rs>日程</a></li><li data-astro-cid-nen7h5rs><a href="/about/" data-astro-cid-nen7h5rs>关于</a></li></ul></nav></header><main class="container"><article class="post" data-pagefind-body data-astro-cid-yuursof3><header data-astro-cid-yuursof3><h1 data-pagefind-meta="title" data-astro-cid-yuursof3>使用Modeller补缺失残基</h1><div class="meta" data-astro-cid-vk7tuqbn><time datetime="2022-12-08T03:19:31.000Z" data-astro-cid-vk7tuqbn>2022-12-08</time><span data-astro-cid-vk7tuqbn>· 2 分钟</span><span data-astro-cid-vk7tuqbn>· <a href="/categories/分子模拟/" data-astro-cid-vk7tuqbn>分子模拟</a></span><span class="tags" data-astro-cid-vk7tuqbn><a class="chip" href="/tags/pdb预处理/" data-astro-cid-vk7tuqbn>#pdb预处理</a></span></div></header><div class="prose" data-astro-cid-yuursof3><p>写这个是因为每次用的时候发现都忘记了，甚至不知道网页在哪，每次都要在一堆链接中反复点击，宛如蒙特卡洛模拟，有时候甚至还找不到想要的网站。因此我现在就把<a href="https://salilab.org/modeller/wiki/Missing_residues" target="_blank" rel="noopener noreferrer">使用modeller补全缺失残基</a>的网页放在这里。</p>
+<p>我们以<a href="https://files.rcsb.org/download/4GNX.pdb" target="_blank" rel="noopener noreferrer">4GNX</a>为例进行补全。首先4GNX在PDB中是个二聚体结构，我们只需要其中的一半的信息，所以我们删除了X，Y，Z和L链，改文件命名为<code>4gnx_half.pdb</code>。之后我们需要得到pdb中的序列信息。但是modeller只会得到存在的残基的序列。对于中间缺失的残基，虽然pdb文件的<code>REMARK 465</code>中记录了缺失的残基序号和类型，pdb文件中的<code>SEQRES</code>也记录了生物分子的序列信息，但是modeller并不会帮你从pdb中提取出来在序列上补充上，因为modeller认为这部分信息是不可靠的。并且有的经过处理的pdb甚至会丢失这些信息。</p>
 <p>我们可以使用一下代码提取pdb文件中的序列信息：</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> modeller <span class="keyword">import</span> *</span><br><span class="line"><span class="comment"># Get the sequence of the 4gnx PDB file, and write to an alignment file</span></span><br><span class="line">code = <span class="string">&#x27;4gnx&#x27;</span></span><br><span class="line"></span><br><span class="line">e = Environ()</span><br><span class="line">m = Model(e, file=code)</span><br><span class="line">aln = Alignment(e)</span><br><span class="line">aln.append_model(m, align_codes=code)</span><br><span class="line">aln.write(file=code+<span class="string">&#x27;.seq&#x27;</span>)</span><br></pre></td></tr></table></figure>
-<span id="more"></span>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">from</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> modeller </span><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#D73A49;--shiki-dark:#F97583"> *</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D"># Get the sequence of the 4gnx PDB file, and write to an alignment file</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">code </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> '4gnx'</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">e </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Environ()</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">m </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Model(e, </span><span style="color:#E36209;--shiki-dark:#FFAB70">file</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">code)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">aln </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Alignment(e)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">aln.append_model(m, </span><span style="color:#E36209;--shiki-dark:#FFAB70">align_codes</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">code)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">aln.write(</span><span style="color:#E36209;--shiki-dark:#FFAB70">file</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">code</span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'.seq'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span></code></pre>
+<!--more-->
 <p>用以上代码生成的序列文件<code>4gnx_half.seq</code>如下：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">&gt;P1;4gnx_half</span><br><span class="line">structureX:4gnx_half:   1 :A:+688 :K:MOL_ID  1; MOLECULE  PUTATIVE UNCHARACTERIZED PROTEIN; CHAIN  A, X; ENGINEERED  YES; MOL_ID  2; MOLECULE  PUTATIVE UNCHARACTERIZED PROTEIN; CHAIN  B, Y; ENGINEERED  YES; MOL_ID  3; MOLECULE  PUTATIVE UNCHARACTERIZED PROTEIN; CHAIN  C, Z; ENGINEERED  YES; MOL_ID  4; MOLECULE  DNA (25-MER); CHAIN  K, L; ENGINEERED  YES:MOL_ID  1; ORGANISM_SCIENTIFIC  USTILAGO MAYDIS; ORGANISM_COMMON  SMUT FUNGUS; ORGANISM_TAXID  237631; STRAIN  521 / FGSC 9021; GENE  UM04165.1; EXPRESSION_SYSTEM  SPODOPTERA FRUGIPERDA; EXPRESSION_SYSTEM_TAXID  7108; EXPRESSION_SYSTEM_CELL_LINE  HI5; MOL_ID  2; ORGANISM_SCIENTIFIC  USTILAGO MAYDIS; ORGANISM_COMMON  SMUT FUNGUS; ORGANISM_TAXID  237631; STRAIN  521 / FGSC 9021; GENE  UM02579.1; EXPRESSION_SYSTEM  SPODOPTERA FRUGIPERDA; EXPRESSION_SYSTEM_TAXID  7108; EXPRESSION_SYSTEM_CELL_LINE  HI5; MOL_ID  3; ORGANISM_SCIENTIFIC  USTILAGO MAYDIS; ORGANISM_COMMON  SMUT FUNGUS; ORGANISM_TAXID  237631; STRAIN  521 / FGSC 9021; GENE  UM05156.1; EXPRESSION_SYSTEM  SPODOPTERA FRUGIPERDA; EXPRESSION_SYSTEM_TAXID  7108; EXPRESSION_SYSTEM_CELL_LINE  HI5; MOL_ID  4; SYNTHETIC  YES; ORGANISM_SCIENTIFIC  SYNTHETIC; ORGANISM_TAXID  32630: 2.80: 0.22</span><br><span class="line">MEKPTPLINSSMLGQYVGQTVRIVGKVHKVTGNTLLMQTSDLGNVEIAMTPDSDVSSSTFVEVTGKVSDAGSSFQ</span><br><span class="line">ANQIREFTTVDVDLTLVENVVQISAAFPNLFSD/NTLRPVTIRQILNAEQPHPDAEFILDGAELGQLTFVAVVRN</span><br><span class="line">ISRNATNVAYSVEDGTGQIEVRQWLDASEIRNNVYVRVLGTLKSFQNRRSISSGHMRPVIDYNEVMFHRLEAVHA</span><br><span class="line">HLQVTR/IYPIEGLSPYQNRWTIKARVTSKSDIRHWSNQRGEGKLFSVNLLDDSGEIKATGFNDAVDRFYPLLQE</span><br><span class="line">NHVYLISKARVNIAKKQFSNLQNEYEITFENSTEIEECTDATDVPEVKYEFVRINELESVEANQQCDVIGILDSY</span><br><span class="line">GELSEIVSKASQRPVQKRELTLVDQGNRSVKLTLWGKTAETFPTNAGVDEKPVLAFKGVKVGDFGGRSLSMFSSS</span><br><span class="line">TMLINPDITESHVLRGWYDNDGAHAQFQPYTNGGGAGANMAERRTIVQVKDENLGMSEKPDYFNVRATVVYIKQE</span><br><span class="line">NLYYTACASEGCNKKVNLDHENNWRCEKCDRSYATPEYRYILSTNVADATGQMWLSGFNEDATQLIGMSAGELHK</span><br><span class="line">LREESESEFSAALHRAANRMYMFNCRAKMDTFNDTARVRYTISRAAPVDFAKAGMELVDAIRAYM/ttttttttt</span><br><span class="line">tttttttttttttttt*</span><br></pre></td></tr></table></figure>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span></span></span>
+<span class="line"><span>>P1;4gnx_half</span></span>
+<span class="line"><span>structureX:4gnx_half:   1 :A:+688 :K:MOL_ID  1; MOLECULE  PUTATIVE UNCHARACTERIZED PROTEIN; CHAIN  A, X; ENGINEERED  YES; MOL_ID  2; MOLECULE  PUTATIVE UNCHARACTERIZED PROTEIN; CHAIN  B, Y; ENGINEERED  YES; MOL_ID  3; MOLECULE  PUTATIVE UNCHARACTERIZED PROTEIN; CHAIN  C, Z; ENGINEERED  YES; MOL_ID  4; MOLECULE  DNA (25-MER); CHAIN  K, L; ENGINEERED  YES:MOL_ID  1; ORGANISM_SCIENTIFIC  USTILAGO MAYDIS; ORGANISM_COMMON  SMUT FUNGUS; ORGANISM_TAXID  237631; STRAIN  521 / FGSC 9021; GENE  UM04165.1; EXPRESSION_SYSTEM  SPODOPTERA FRUGIPERDA; EXPRESSION_SYSTEM_TAXID  7108; EXPRESSION_SYSTEM_CELL_LINE  HI5; MOL_ID  2; ORGANISM_SCIENTIFIC  USTILAGO MAYDIS; ORGANISM_COMMON  SMUT FUNGUS; ORGANISM_TAXID  237631; STRAIN  521 / FGSC 9021; GENE  UM02579.1; EXPRESSION_SYSTEM  SPODOPTERA FRUGIPERDA; EXPRESSION_SYSTEM_TAXID  7108; EXPRESSION_SYSTEM_CELL_LINE  HI5; MOL_ID  3; ORGANISM_SCIENTIFIC  USTILAGO MAYDIS; ORGANISM_COMMON  SMUT FUNGUS; ORGANISM_TAXID  237631; STRAIN  521 / FGSC 9021; GENE  UM05156.1; EXPRESSION_SYSTEM  SPODOPTERA FRUGIPERDA; EXPRESSION_SYSTEM_TAXID  7108; EXPRESSION_SYSTEM_CELL_LINE  HI5; MOL_ID  4; SYNTHETIC  YES; ORGANISM_SCIENTIFIC  SYNTHETIC; ORGANISM_TAXID  32630: 2.80: 0.22</span></span>
+<span class="line"><span>MEKPTPLINSSMLGQYVGQTVRIVGKVHKVTGNTLLMQTSDLGNVEIAMTPDSDVSSSTFVEVTGKVSDAGSSFQ</span></span>
+<span class="line"><span>ANQIREFTTVDVDLTLVENVVQISAAFPNLFSD/NTLRPVTIRQILNAEQPHPDAEFILDGAELGQLTFVAVVRN</span></span>
+<span class="line"><span>ISRNATNVAYSVEDGTGQIEVRQWLDASEIRNNVYVRVLGTLKSFQNRRSISSGHMRPVIDYNEVMFHRLEAVHA</span></span>
+<span class="line"><span>HLQVTR/IYPIEGLSPYQNRWTIKARVTSKSDIRHWSNQRGEGKLFSVNLLDDSGEIKATGFNDAVDRFYPLLQE</span></span>
+<span class="line"><span>NHVYLISKARVNIAKKQFSNLQNEYEITFENSTEIEECTDATDVPEVKYEFVRINELESVEANQQCDVIGILDSY</span></span>
+<span class="line"><span>GELSEIVSKASQRPVQKRELTLVDQGNRSVKLTLWGKTAETFPTNAGVDEKPVLAFKGVKVGDFGGRSLSMFSSS</span></span>
+<span class="line"><span>TMLINPDITESHVLRGWYDNDGAHAQFQPYTNGGGAGANMAERRTIVQVKDENLGMSEKPDYFNVRATVVYIKQE</span></span>
+<span class="line"><span>NLYYTACASEGCNKKVNLDHENNWRCEKCDRSYATPEYRYILSTNVADATGQMWLSGFNEDATQLIGMSAGELHK</span></span>
+<span class="line"><span>LREESESEFSAALHRAANRMYMFNCRAKMDTFNDTARVRYTISRAAPVDFAKAGMELVDAIRAYM/ttttttttt</span></span>
+<span class="line"><span>tttttttttttttttt*</span></span></code></pre>
 <p>从<code>REMARK 465</code>和<code>SEQRES</code>中我们可以知道缺失的残基是哪些，进而填入以上生成的序列中。这里我们要有一份用<code>-</code>填补缺失残基的模板序列和一份完整序列，这两个序列可以写在<code>alignment.aln</code>文件中：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line">&gt;P1;4gnx_half</span><br><span class="line">structureX:4gnx_half:   1 :A:+688 :K:MOL_ID  1; MOLECULE  PUTATIVE UNCHARACTERIZED PROTEIN; CHAIN  A, X; ENGINEERED  YES; MOL_ID  2; MOLECULE  PUTATIVE UNCHARACTERIZED PROTEIN; CHAIN  B, Y; ENGINEERED  YES; MOL_ID  3; MOLECULE  PUTATIVE UNCHARACTERIZED PROTEIN; CHAIN  C, Z; ENGINEERED  YES; MOL_ID  4; MOLECULE  DNA (25-MER); CHAIN  K, L; ENGINEERED  YES:MOL_ID  1; ORGANISM_SCIENTIFIC  USTILAGO MAYDIS; ORGANISM_COMMON  SMUT FUNGUS; ORGANISM_TAXID  237631; STRAIN  521 / FGSC 9021; GENE  UM04165.1; EXPRESSION_SYSTEM  SPODOPTERA FRUGIPERDA; EXPRESSION_SYSTEM_TAXID  7108; EXPRESSION_SYSTEM_CELL_LINE  HI5; MOL_ID  2; ORGANISM_SCIENTIFIC  USTILAGO MAYDIS; ORGANISM_COMMON  SMUT FUNGUS; ORGANISM_TAXID  237631; STRAIN  521 / FGSC 9021; GENE  UM02579.1; EXPRESSION_SYSTEM  SPODOPTERA FRUGIPERDA; EXPRESSION_SYSTEM_TAXID  7108; EXPRESSION_SYSTEM_CELL_LINE  HI5; MOL_ID  3; ORGANISM_SCIENTIFIC  USTILAGO MAYDIS; ORGANISM_COMMON  SMUT FUNGUS; ORGANISM_TAXID  237631; STRAIN  521 / FGSC 9021; GENE  UM05156.1; EXPRESSION_SYSTEM  SPODOPTERA FRUGIPERDA; EXPRESSION_SYSTEM_TAXID  7108; EXPRESSION_SYSTEM_CELL_LINE  HI5; MOL_ID  4; SYNTHETIC  YES; ORGANISM_SCIENTIFIC  SYNTHETIC; ORGANISM_TAXID  32630: 2.80: 0.22</span><br><span class="line">MEKPTPLINSSMLGQYVGQTVRIVGKVHKVTGNTLLMQTSDLGNVEIAMTPDSDVSSSTFVEVTGKVSDAGSSFQ</span><br><span class="line">ANQIREFTTV----DVDLTLVENVVQISAAFPNLFSD/NTLRPVTIRQILNAEQPHPDAEFILDGAELGQLTFVA</span><br><span class="line">VVRNISRNATNVAYSVEDGTGQIEVRQWLD--------ASEIRNNVYVRVLGTLKSFQNRRSISSGHMRPVIDYN</span><br><span class="line">EVMFHRLEAVHAHLQVTR/IYPIEGLSPYQNRWTIKARVTSKSDIRHWSNQRGEGKLFSVNLLDDSGEIKATGFN</span><br><span class="line">DAVDRFYPLLQENHVYLISKARVNIAKKQFSNLQNEYEITFENSTEIEECTDATDVPEVKYEFVRINELESVEAN</span><br><span class="line">QQCDVIGILDSYGELSEIVSKASQRPVQKRELTLVDQGNRSVKLTLWGKTAETFPTNAGVDEKPVLAFKGVKVGD</span><br><span class="line">FGGRSLSMFSSSTMLINPDITESHVLRGWYDNDGAHAQFQPYTN---------GGGAGANMAERRTIVQVKDENL</span><br><span class="line">GMSEKPDYFNVRATVVYIKQENLYYTACASEGCNKKVNLDHENNWRCEKCDRSYATPEYRYILSTNVADATGQMW</span><br><span class="line">LSGFNEDATQLIGMSAGELHKLREESESEFSAALHRAANRMYMFNCRAKMDTFNDTARVRYTISRAAPVDFAKAG</span><br><span class="line">MELVDAIRAYM/ttttttttttttttttttttttttt*</span><br><span class="line">&gt;P1;4gnx_half_fill</span><br><span class="line">sequence:::::::::</span><br><span class="line">MEKPTPLINSSMLGQYVGQTVRIVGKVHKVTGNTLLMQTSDLGNVEIAMTPDSDVSSSTFVEVTGKVSDAGSSFQ</span><br><span class="line">ANQIREFTTVDCGHDVDLTLVENVVQISAAFPNLFSD/NTLRPVTIRQILNAEQPHPDAEFILDGAELGQLTFVA</span><br><span class="line">VVRNISRNATNVAYSVEDGTGQIEVRQWLDSSSDDSSKASEIRNNVYVRVLGTLKSFQNRRSISSGHMRPVIDYN</span><br><span class="line">EVMFHRLEAVHAHLQVTR/IYPIEGLSPYQNRWTIKARVTSKSDIRHWSNQRGEGKLFSVNLLDDSGEIKATGFN</span><br><span class="line">DAVDRFYPLLQENHVYLISKARVNIAKKQFSNLQNEYEITFENSTEIEECTDATDVPEVKYEFVRINELESVEAN</span><br><span class="line">QQCDVIGILDSYGELSEIVSKASQRPVQKRELTLVDQGNRSVKLTLWGKTAETFPTNAGVDEKPVLAFKGVKVGD</span><br><span class="line">FGGRSLSMFSSSTMLINPDITESHVLRGWYDNDGAHAQFQPYTNGGVGGGAMGGGGAGANMAERRTIVQVKDENL</span><br><span class="line">GMSEKPDYFNVRATVVYIKQENLYYTACASEGCNKKVNLDHENNWRCEKCDRSYATPEYRYILSTNVADATGQMW</span><br><span class="line">LSGFNEDATQLIGMSAGELHKLREESESEFSAALHRAANRMYMFNCRAKMDTFNDTARVRYTISRAAPVDFAKAG</span><br><span class="line">MELVDAIRAYM/ttttttttttttttttttttttttt*</span><br></pre></td></tr></table></figure>
-<p>现在我们可以用Modeller中的<a target="_blank" rel="noopener" href="https://salilab.org/modeller/10.0/manual/node33.html">‘LoopModel’ class</a>生成所有的残基，并对loop区域进行优化，代码如下：</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> modeller <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> modeller.automodel <span class="keyword">import</span> *    <span class="comment"># Load the AutoModel class</span></span><br><span class="line"></span><br><span class="line">log.verbose()</span><br><span class="line">env = Environ()</span><br><span class="line"></span><br><span class="line"><span class="comment"># directories for input atom files</span></span><br><span class="line">env.io.atom_files_directory = [<span class="string">&#x27;.&#x27;</span>, <span class="string">&#x27;../atom_files&#x27;</span>]</span><br><span class="line"></span><br><span class="line">a = LoopModel(env, alnfile = <span class="string">&#x27;alignment.ali&#x27;</span>,</span><br><span class="line">              knowns = <span class="string">&#x27;4gnx_half&#x27;</span>, sequence = <span class="string">&#x27;4gnx_half_fill&#x27;</span>)</span><br><span class="line">a.starting_model= <span class="number">1</span></span><br><span class="line">a.ending_model  = <span class="number">1</span></span><br><span class="line"></span><br><span class="line">a.loop.starting_model = <span class="number">1</span></span><br><span class="line">a.loop.ending_model   = <span class="number">2</span></span><br><span class="line">a.loop.md_level       = refine.fast</span><br><span class="line"></span><br><span class="line">a.make()</span><br></pre></td></tr></table></figure>
-<p>使用该代码会生成一个使用model生成的结构(<code>a.starting_model = 1</code>和<code>a.ending_model = 1</code>)和两个使用loopmodel生成的结构(<code>a.loop.starting_model = 1</code>和<code>a.loop.ending_model = 2</code>)。如果我们要生成更多的结构，那么我们可以把<code>a.ending_model</code>和<code>a.loop.ending_model</code>设定为更大的值。  </p>
-<p>如果你不需要对loop进行优化，那么你可以选择<code>AutoModel</code>代替<code>LoopModel</code>，同时移除与loop相关的三个参数。  </p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>>P1;4gnx_half</span></span>
+<span class="line"><span>structureX:4gnx_half:   1 :A:+688 :K:MOL_ID  1; MOLECULE  PUTATIVE UNCHARACTERIZED PROTEIN; CHAIN  A, X; ENGINEERED  YES; MOL_ID  2; MOLECULE  PUTATIVE UNCHARACTERIZED PROTEIN; CHAIN  B, Y; ENGINEERED  YES; MOL_ID  3; MOLECULE  PUTATIVE UNCHARACTERIZED PROTEIN; CHAIN  C, Z; ENGINEERED  YES; MOL_ID  4; MOLECULE  DNA (25-MER); CHAIN  K, L; ENGINEERED  YES:MOL_ID  1; ORGANISM_SCIENTIFIC  USTILAGO MAYDIS; ORGANISM_COMMON  SMUT FUNGUS; ORGANISM_TAXID  237631; STRAIN  521 / FGSC 9021; GENE  UM04165.1; EXPRESSION_SYSTEM  SPODOPTERA FRUGIPERDA; EXPRESSION_SYSTEM_TAXID  7108; EXPRESSION_SYSTEM_CELL_LINE  HI5; MOL_ID  2; ORGANISM_SCIENTIFIC  USTILAGO MAYDIS; ORGANISM_COMMON  SMUT FUNGUS; ORGANISM_TAXID  237631; STRAIN  521 / FGSC 9021; GENE  UM02579.1; EXPRESSION_SYSTEM  SPODOPTERA FRUGIPERDA; EXPRESSION_SYSTEM_TAXID  7108; EXPRESSION_SYSTEM_CELL_LINE  HI5; MOL_ID  3; ORGANISM_SCIENTIFIC  USTILAGO MAYDIS; ORGANISM_COMMON  SMUT FUNGUS; ORGANISM_TAXID  237631; STRAIN  521 / FGSC 9021; GENE  UM05156.1; EXPRESSION_SYSTEM  SPODOPTERA FRUGIPERDA; EXPRESSION_SYSTEM_TAXID  7108; EXPRESSION_SYSTEM_CELL_LINE  HI5; MOL_ID  4; SYNTHETIC  YES; ORGANISM_SCIENTIFIC  SYNTHETIC; ORGANISM_TAXID  32630: 2.80: 0.22</span></span>
+<span class="line"><span>MEKPTPLINSSMLGQYVGQTVRIVGKVHKVTGNTLLMQTSDLGNVEIAMTPDSDVSSSTFVEVTGKVSDAGSSFQ</span></span>
+<span class="line"><span>ANQIREFTTV----DVDLTLVENVVQISAAFPNLFSD/NTLRPVTIRQILNAEQPHPDAEFILDGAELGQLTFVA</span></span>
+<span class="line"><span>VVRNISRNATNVAYSVEDGTGQIEVRQWLD--------ASEIRNNVYVRVLGTLKSFQNRRSISSGHMRPVIDYN</span></span>
+<span class="line"><span>EVMFHRLEAVHAHLQVTR/IYPIEGLSPYQNRWTIKARVTSKSDIRHWSNQRGEGKLFSVNLLDDSGEIKATGFN</span></span>
+<span class="line"><span>DAVDRFYPLLQENHVYLISKARVNIAKKQFSNLQNEYEITFENSTEIEECTDATDVPEVKYEFVRINELESVEAN</span></span>
+<span class="line"><span>QQCDVIGILDSYGELSEIVSKASQRPVQKRELTLVDQGNRSVKLTLWGKTAETFPTNAGVDEKPVLAFKGVKVGD</span></span>
+<span class="line"><span>FGGRSLSMFSSSTMLINPDITESHVLRGWYDNDGAHAQFQPYTN---------GGGAGANMAERRTIVQVKDENL</span></span>
+<span class="line"><span>GMSEKPDYFNVRATVVYIKQENLYYTACASEGCNKKVNLDHENNWRCEKCDRSYATPEYRYILSTNVADATGQMW</span></span>
+<span class="line"><span>LSGFNEDATQLIGMSAGELHKLREESESEFSAALHRAANRMYMFNCRAKMDTFNDTARVRYTISRAAPVDFAKAG</span></span>
+<span class="line"><span>MELVDAIRAYM/ttttttttttttttttttttttttt*</span></span>
+<span class="line"><span>>P1;4gnx_half_fill</span></span>
+<span class="line"><span>sequence:::::::::</span></span>
+<span class="line"><span>MEKPTPLINSSMLGQYVGQTVRIVGKVHKVTGNTLLMQTSDLGNVEIAMTPDSDVSSSTFVEVTGKVSDAGSSFQ</span></span>
+<span class="line"><span>ANQIREFTTVDCGHDVDLTLVENVVQISAAFPNLFSD/NTLRPVTIRQILNAEQPHPDAEFILDGAELGQLTFVA</span></span>
+<span class="line"><span>VVRNISRNATNVAYSVEDGTGQIEVRQWLDSSSDDSSKASEIRNNVYVRVLGTLKSFQNRRSISSGHMRPVIDYN</span></span>
+<span class="line"><span>EVMFHRLEAVHAHLQVTR/IYPIEGLSPYQNRWTIKARVTSKSDIRHWSNQRGEGKLFSVNLLDDSGEIKATGFN</span></span>
+<span class="line"><span>DAVDRFYPLLQENHVYLISKARVNIAKKQFSNLQNEYEITFENSTEIEECTDATDVPEVKYEFVRINELESVEAN</span></span>
+<span class="line"><span>QQCDVIGILDSYGELSEIVSKASQRPVQKRELTLVDQGNRSVKLTLWGKTAETFPTNAGVDEKPVLAFKGVKVGD</span></span>
+<span class="line"><span>FGGRSLSMFSSSTMLINPDITESHVLRGWYDNDGAHAQFQPYTNGGVGGGAMGGGGAGANMAERRTIVQVKDENL</span></span>
+<span class="line"><span>GMSEKPDYFNVRATVVYIKQENLYYTACASEGCNKKVNLDHENNWRCEKCDRSYATPEYRYILSTNVADATGQMW</span></span>
+<span class="line"><span>LSGFNEDATQLIGMSAGELHKLREESESEFSAALHRAANRMYMFNCRAKMDTFNDTARVRYTISRAAPVDFAKAG</span></span>
+<span class="line"><span>MELVDAIRAYM/ttttttttttttttttttttttttt*</span></span></code></pre>
+<p>现在我们可以用Modeller中的<a href="https://salilab.org/modeller/10.0/manual/node33.html" target="_blank" rel="noopener noreferrer">’LoopModel’ class</a>生成所有的残基，并对loop区域进行优化，代码如下：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">from</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> modeller </span><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#D73A49;--shiki-dark:#F97583"> *</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">from</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> modeller.automodel </span><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#D73A49;--shiki-dark:#F97583"> *</span><span style="color:#6A737D;--shiki-dark:#6A737D">    # Load the AutoModel class</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">log.verbose()</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">env </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Environ()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D"># directories for input atom files</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">env.io.atom_files_directory </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'.'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'../atom_files'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">a </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> LoopModel(env, </span><span style="color:#E36209;--shiki-dark:#FFAB70">alnfile</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 'alignment.ali'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">              knowns</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> '4gnx_half'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#E36209;--shiki-dark:#FFAB70">sequence</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> '4gnx_half_fill'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">a.starting_model</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 1</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">a.ending_model  </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 1</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">a.loop.starting_model </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 1</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">a.loop.ending_model   </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 2</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">a.loop.md_level       </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> refine.fast</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">a.make()</span></span></code></pre>
+<p>使用该代码会生成一个使用model生成的结构(<code>a.starting_model = 1</code>和<code>a.ending_model = 1</code>)和两个使用loopmodel生成的结构(<code>a.loop.starting_model = 1</code>和<code>a.loop.ending_model = 2</code>)。如果我们要生成更多的结构，那么我们可以把<code>a.ending_model</code>和<code>a.loop.ending_model</code>设定为更大的值。</p>
+<p>如果你不需要对loop进行优化，那么你可以选择<code>AutoModel</code>代替<code>LoopModel</code>，同时移除与loop相关的三个参数。</p>
 <p>使用<code>LoopModel</code>和<code>AutoModel</code>补残基时，默认所有的原子都可以移动，如果你想让不缺失的残基不被移动的话，你可以设置<code>select_atoms</code>方法。在Modeller中，残基序号是从1开始并且按顺序加一的，因此在写<code>residue_range</code>有可能需要重新编号。同时<code>residue_range</code>是包括最后一个列出的残基的。</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> modeller <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> modeller.automodel <span class="keyword">import</span> *    <span class="comment"># Load the AutoModel class</span></span><br><span class="line"></span><br><span class="line">log.verbose()</span><br><span class="line">env = Environ()</span><br><span class="line"></span><br><span class="line"><span class="comment"># directories for input atom files</span></span><br><span class="line">env.io.atom_files_directory = [<span class="string">&#x27;.&#x27;</span>, <span class="string">&#x27;../atom_files&#x27;</span>]</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">MyModel</span>(<span class="title class_ inherited__">AutoModel</span>):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">select_atoms</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">return</span> Selection(<span class="variable language_">self</span>.residue_range(<span class="string">&#x27;86:A&#x27;</span>, <span class="string">&#x27;89:A&#x27;</span>),</span><br><span class="line">                         <span class="variable language_">self</span>.residue_range(<span class="string">&#x27;180:B&#x27;</span>, <span class="string">&#x27;187:B&#x27;</span>),</span><br><span class="line">                         <span class="variable language_">self</span>.residue_range(<span class="string">&#x27;493:C&#x27;</span>, <span class="string">&#x27;501:C&#x27;</span>))</span><br><span class="line"></span><br><span class="line">a = MyModel(env, alnfile = <span class="string">&#x27;alignment.ali&#x27;</span>,</span><br><span class="line">            knowns = <span class="string">&#x27;4gnx_half&#x27;</span>, sequence = <span class="string">&#x27;4gnx_half_fill&#x27;</span>)</span><br><span class="line">a.starting_model= <span class="number">1</span></span><br><span class="line">a.ending_model  = <span class="number">1</span></span><br><span class="line"></span><br><span class="line">a.make()</span><br></pre></td></tr></table></figure>
-<p>如果使用的是<code>LoopModel</code>，那么在使用以上的方式进行约束时，两个边界上的残基还是会被移动，因此还需要添加&#96;&#96;select_loop_atoms&#96;进行限制。  </p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> modeller <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> modeller.automodel <span class="keyword">import</span> *    <span class="comment"># Load the AutoModel class</span></span><br><span class="line"></span><br><span class="line">log.verbose()</span><br><span class="line">env = Environ()</span><br><span class="line"></span><br><span class="line"><span class="comment"># directories for input atom files</span></span><br><span class="line">env.io.atom_files_directory = [<span class="string">&#x27;.&#x27;</span>, <span class="string">&#x27;../atom_files&#x27;</span>]</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">MyModel</span>(<span class="title class_ inherited__">LoopModel</span>):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">select_atoms</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">return</span> Selection(<span class="variable language_">self</span>.residue_range(<span class="string">&#x27;86:A&#x27;</span>, <span class="string">&#x27;89:A&#x27;</span>),</span><br><span class="line">                         <span class="variable language_">self</span>.residue_range(<span class="string">&#x27;180:B&#x27;</span>, <span class="string">&#x27;187:B&#x27;</span>),</span><br><span class="line">                         <span class="variable language_">self</span>.residue_range(<span class="string">&#x27;493:C&#x27;</span>, <span class="string">&#x27;501:C&#x27;</span>))</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">select_loop_atoms</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">return</span> Selection(<span class="variable language_">self</span>.residue_range(<span class="string">&#x27;86:A&#x27;</span>, <span class="string">&#x27;89:A&#x27;</span>),</span><br><span class="line">                         <span class="variable language_">self</span>.residue_range(<span class="string">&#x27;180:B&#x27;</span>, <span class="string">&#x27;187:B&#x27;</span>),</span><br><span class="line">                         <span class="variable language_">self</span>.residue_range(<span class="string">&#x27;493:C&#x27;</span>, <span class="string">&#x27;501:C&#x27;</span>))</span><br><span class="line"></span><br><span class="line">a = MyModel(env, alnfile = <span class="string">&#x27;alignment.ali&#x27;</span>,</span><br><span class="line">            knowns = <span class="string">&#x27;4gnx_half&#x27;</span>, sequence = <span class="string">&#x27;4gnx_half_fill&#x27;</span>)</span><br><span class="line">a.starting_model= <span class="number">1</span></span><br><span class="line">a.ending_model  = <span class="number">1</span></span><br><span class="line"></span><br><span class="line">a.make()</span><br></pre></td></tr></table></figure>
-
-    </div>
-
-    
-    
-    
-
-      <footer class="post-footer">
-          <div class="post-tags">
-              <a href="/tags/pdb%E9%A2%84%E5%A4%84%E7%90%86/" rel="tag"># pdb预处理</a>
-          </div>
-
-        
-
-
-        
-    <div class="post-nav">
-      <div class="post-nav-item">
-    <a href="/2022/12/07/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E5%AD%A6%E4%B9%A0/" rel="prev" title="数学分析学习">
-      <i class="fa fa-chevron-left"></i> 数学分析学习
-    </a></div>
-      <div class="post-nav-item">
-    <a href="/2022/12/10/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A8%8B%E5%BA%8F%E7%9A%84%E6%9E%84%E9%80%A0%E4%B8%8E%E8%A7%A3%E9%87%8A/" rel="next" title="计算机程序的构造与解释">
-      计算机程序的构造与解释 <i class="fa fa-chevron-right"></i>
-    </a></div>
-    </div>
-      </footer>
-    
-  </article>
-  
-  
-  
-
-
-
-          </div>
-          
-
-<script>
-  window.addEventListener('tabs:register', () => {
-    let { activeClass } = CONFIG.comments;
-    if (CONFIG.comments.storage) {
-      activeClass = localStorage.getItem('comments_active') || activeClass;
-    }
-    if (activeClass) {
-      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
-      if (activeTab) {
-        activeTab.click();
-      }
-    }
-  });
-  if (CONFIG.comments.storage) {
-    window.addEventListener('tabs:click', event => {
-      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
-      let commentClass = event.target.classList[1];
-      localStorage.setItem('comments_active', commentClass);
-    });
-  }
-</script>
-
-        </div>
-          
-  
-  <div class="toggle sidebar-toggle">
-    <span class="toggle-line toggle-line-first"></span>
-    <span class="toggle-line toggle-line-middle"></span>
-    <span class="toggle-line toggle-line-last"></span>
-  </div>
-
-  <aside class="sidebar">
-    <div class="sidebar-inner">
-
-      <ul class="sidebar-nav motion-element">
-        <li class="sidebar-nav-toc">
-          Inhaltsverzeichnis
-        </li>
-        <li class="sidebar-nav-overview">
-          Übersicht
-        </li>
-      </ul>
-
-      <!--noindex-->
-      <div class="post-toc-wrap sidebar-panel">
-      </div>
-      <!--/noindex-->
-
-      <div class="site-overview-wrap sidebar-panel">
-        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="hapo"
-      src="/images/avatar.jpg">
-  <p class="site-author-name" itemprop="name">hapo</p>
-  <div class="site-description" itemprop="description"></div>
-</div>
-<div class="site-state-wrap motion-element">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-          <a href="/archives">
-          <span class="site-state-item-count">22</span>
-          <span class="site-state-item-name">Artikel</span>
-        </a>
-      </div>
-      <div class="site-state-item site-state-categories">
-            <a href="/categories/">
-        <span class="site-state-item-count">7</span>
-        <span class="site-state-item-name">Kategorien</span></a>
-      </div>
-      <div class="site-state-item site-state-tags">
-            <a href="/tags/">
-        <span class="site-state-item-count">15</span>
-        <span class="site-state-item-name">schlagwörter</span></a>
-      </div>
-  </nav>
-</div>
-
-
-
-      </div>
-
-    </div>
-  </aside>
-  <div id="sidebar-dimmer"></div>
-
-
-      </div>
-    </main>
-
-    <footer class="footer">
-      <div class="footer-inner">
-        
-
-        
-
-<div class="copyright">
-  
-  &copy; 
-  <span itemprop="copyrightYear">2025</span>
-  <span class="with-love">
-    <i class="fa fa-heart"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">hapo</span>
-</div>
-  <div class="powered-by">Erstellt mit  <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://muse.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Muse</a>
-  </div>
-
-        
-
-
-
-
-
-
-
-
-      </div>
-    </footer>
-  </div>
-
-  
-  <script src="/lib/anime.min.js"></script>
-  <script src="/lib/velocity/velocity.min.js"></script>
-  <script src="/lib/velocity/velocity.ui.min.js"></script>
-
-<script src="/js/utils.js"></script>
-
-<script src="/js/motion.js"></script>
-
-
-<script src="/js/schemes/muse.js"></script>
-
-
-<script src="/js/next-boot.js"></script>
-
-
-
-
-  
-
-
-
-
-  
-<script src="/js/local-search.js"></script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-  
-
-</body>
-</html>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">from</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> modeller </span><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#D73A49;--shiki-dark:#F97583"> *</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">from</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> modeller.automodel </span><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#D73A49;--shiki-dark:#F97583"> *</span><span style="color:#6A737D;--shiki-dark:#6A737D">    # Load the AutoModel class</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">log.verbose()</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">env </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Environ()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D"># directories for input atom files</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">env.io.atom_files_directory </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'.'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'../atom_files'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> MyModel</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#6F42C1;--shiki-dark:#B392F0">AutoModel</span><span style="color:#24292E;--shiki-dark:#E1E4E8">):</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    def</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> select_atoms</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(self):</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Selection(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">self</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.residue_range(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'86:A'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'89:A'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">                         self</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.residue_range(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'180:B'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'187:B'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">                         self</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.residue_range(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'493:C'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'501:C'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">a </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> MyModel(env, </span><span style="color:#E36209;--shiki-dark:#FFAB70">alnfile</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 'alignment.ali'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">            knowns</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> '4gnx_half'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#E36209;--shiki-dark:#FFAB70">sequence</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> '4gnx_half_fill'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">a.starting_model</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 1</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">a.ending_model  </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 1</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">a.make()</span></span></code></pre>
+<p>如果使用的是<code>LoopModel</code>，那么在使用以上的方式进行约束时，两个边界上的残基还是会被移动，因此还需要添加“select_loop_atoms`进行限制。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">from</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> modeller </span><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#D73A49;--shiki-dark:#F97583"> *</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">from</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> modeller.automodel </span><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#D73A49;--shiki-dark:#F97583"> *</span><span style="color:#6A737D;--shiki-dark:#6A737D">    # Load the AutoModel class</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">log.verbose()</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">env </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Environ()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D"># directories for input atom files</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">env.io.atom_files_directory </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'.'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'../atom_files'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> MyModel</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#6F42C1;--shiki-dark:#B392F0">LoopModel</span><span style="color:#24292E;--shiki-dark:#E1E4E8">):</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    def</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> select_atoms</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(self):</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Selection(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">self</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.residue_range(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'86:A'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'89:A'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">                         self</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.residue_range(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'180:B'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'187:B'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">                         self</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.residue_range(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'493:C'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'501:C'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">))</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    def</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> select_loop_atoms</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(self):</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Selection(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">self</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.residue_range(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'86:A'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'89:A'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">                         self</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.residue_range(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'180:B'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'187:B'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">                         self</span><span style="color:#24292E;--shiki-dark:#E1E4E8">.residue_range(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'493:C'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'501:C'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">a </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> MyModel(env, </span><span style="color:#E36209;--shiki-dark:#FFAB70">alnfile</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 'alignment.ali'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">            knowns</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> '4gnx_half'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#E36209;--shiki-dark:#FFAB70">sequence</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> '4gnx_half_fill'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">a.starting_model</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 1</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">a.ending_model  </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 1</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">a.make()</span></span></code></pre></div></article><nav class="adjacent" aria-label="相邻文章" data-astro-cid-yuursof3><a href="/2022/12/10/计算机程序的构造与解释/" data-astro-cid-yuursof3><small data-astro-cid-yuursof3>← 较新</small><span data-astro-cid-yuursof3>计算机程序的构造与解释</span></a><a class="older" href="/2022/12/07/数学分析学习/" data-astro-cid-yuursof3><small data-astro-cid-yuursof3>较早 →</small><span data-astro-cid-yuursof3>数学分析学习</span></a></nav></main><footer class="container" data-astro-cid-jo6i4kqk><p data-astro-cid-jo6i4kqk><a href="https://github.com/wuyichao71" data-astro-cid-jo6i4kqk>GitHub</a> · <a href="mailto:wuyichao71@126.com" data-astro-cid-jo6i4kqk>Email</a> · <a href="/rss.xml" data-astro-cid-jo6i4kqk>RSS</a></p><p class="muted" data-astro-cid-jo6i4kqk>© 2022–2026 Yichao Wu (hapo) · 内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" data-astro-cid-jo6i4kqk>CC BY-NC-SA 4.0</a> 许可</p></footer></body></html><script type="module">for(let e of document.querySelectorAll(`.prose pre`)){let t=document.createElement(`button`);t.className=`copy-btn`,t.type=`button`,t.textContent=`复制`,t.addEventListener(`click`,async()=>{await navigator.clipboard.writeText(e.querySelector(`code`)?.innerText??``),t.textContent=`已复制`,setTimeout(()=>t.textContent=`复制`,1500)}),e.append(t)}</script>

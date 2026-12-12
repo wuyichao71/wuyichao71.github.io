@@ -1,0 +1,871 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>计算机系统基础第二章习题 | Hapo&#39;s blog</title><meta name="description" content="第二章 1. 真值 : 机器数真正的值 机器数 : 数值数据在计算机内部编码表示后的数 数值数据 : 用来表示数量的多少, 可比较其大小, 分为整数和实数, 整数又分为无符号整数和带符号整数 非数值数据 : 没有大小之分的位串, 不表示数量的多少, 主要用来表示字符数据和逻辑数据"><meta name="author" content="Yichao Wu (hapo)"><link rel="canonical" href="https://wuyichao71.github.io/2023/05/04/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E7%AC%AC%E4%BA%8C%E7%AB%A0%E4%B9%A0%E9%A2%98/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Hapo's blog" href="/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="article"><meta property="og:title" content="计算机系统基础第二章习题"><meta property="og:description" content="第二章 1. 真值 : 机器数真正的值 机器数 : 数值数据在计算机内部编码表示后的数 数值数据 : 用来表示数量的多少, 可比较其大小, 分为整数和实数, 整数又分为无符号整数和带符号整数 非数值数据 : 没有大小之分的位串, 不表示数量的多少, 主要用来表示字符数据和逻辑数据"><meta property="og:url" content="https://wuyichao71.github.io/2023/05/04/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E7%AC%AC%E4%BA%8C%E7%AB%A0%E4%B9%A0%E9%A2%98/"><meta property="og:site_name" content="Hapo's blog"><meta name="theme-color" content="#fdfdfc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)"><script>
+      document.documentElement.dataset.theme =
+        localStorage.getItem('theme') ??
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script><link rel="stylesheet" href="/_astro/katex.Cp-YI5mj.css"><link rel="stylesheet" href="/_astro/Base.vlBeQxSb.css"><style>.meta[data-astro-cid-vk7tuqbn]{color:var(--muted);flex-wrap:wrap;align-items:center;gap:.15rem .45rem;font-size:.88rem;display:flex}.meta[data-astro-cid-vk7tuqbn]>span[data-astro-cid-vk7tuqbn]>a[data-astro-cid-vk7tuqbn]{color:var(--muted)}.meta[data-astro-cid-vk7tuqbn]>span[data-astro-cid-vk7tuqbn]>a[data-astro-cid-vk7tuqbn]:hover{color:var(--accent)}.tags[data-astro-cid-vk7tuqbn]{flex-wrap:wrap;gap:.3rem;margin-left:.2rem;display:inline-flex}
+.toc[data-astro-cid-7k3pnqyz]{border:1px solid var(--border);border-radius:8px;margin:0 0 2rem;padding:.7rem 1rem;font-size:.9rem}summary[data-astro-cid-7k3pnqyz]{cursor:pointer;color:var(--muted);font-weight:600}ol[data-astro-cid-7k3pnqyz]{margin:.5rem 0 0;padding:0;list-style:none}li[data-astro-cid-7k3pnqyz]{padding-left:calc(var(--indent) * 1.1rem);line-height:1.7}a[data-astro-cid-7k3pnqyz]{color:var(--fg)}a[data-astro-cid-7k3pnqyz]:hover{color:var(--accent)}@media (width>=1280px){.toc[data-astro-cid-7k3pnqyz]{top:8rem;left:calc(50% + var(--max) / 2 + 1.5rem);border:0;width:15rem;max-height:calc(100vh - 10rem);padding:0;position:fixed;overflow-y:auto}.toc[data-astro-cid-7k3pnqyz] summary[data-astro-cid-7k3pnqyz]{pointer-events:none;list-style:none}.toc[data-astro-cid-7k3pnqyz] summary[data-astro-cid-7k3pnqyz]::-webkit-details-marker{display:none}a[data-astro-cid-7k3pnqyz].active{color:var(--accent);font-weight:600}}.post[data-astro-cid-yuursof3] header[data-astro-cid-yuursof3]{margin:2.2rem 0 1.6rem}h1[data-astro-cid-yuursof3]{margin:0 0 .5rem;font-size:1.85rem;line-height:1.3}.adjacent[data-astro-cid-yuursof3]{border-top:1px solid var(--border);grid-template-columns:1fr 1fr;gap:1rem;margin-top:3rem;padding-top:1.2rem;display:grid}.adjacent[data-astro-cid-yuursof3] a[data-astro-cid-yuursof3]{color:var(--fg);flex-direction:column;display:flex}.adjacent[data-astro-cid-yuursof3] a[data-astro-cid-yuursof3]:hover{color:var(--accent);text-decoration:none}.adjacent[data-astro-cid-yuursof3] small[data-astro-cid-yuursof3]{color:var(--muted)}.adjacent[data-astro-cid-yuursof3] .older[data-astro-cid-yuursof3]{text-align:right}
+</style></head><body><header class="site-header" data-astro-cid-nen7h5rs><div class="container bar" data-astro-cid-nen7h5rs><a class="brand" href="/" data-astro-cid-nen7h5rs>Hapo&#39;s blog</a><div class="right" data-astro-cid-nen7h5rs><a class="icon" href="/search/" aria-label="搜索" title="搜索" data-astro-cid-nen7h5rs><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-nen7h5rs><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-nen7h5rs></circle><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-nen7h5rs></path></svg></a><button id="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色模式" data-astro-cid-l6lhmie6><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><circle cx="12" cy="12" r="4.5" fill="currentColor" data-astro-cid-l6lhmie6></circle><g stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-l6lhmie6><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" data-astro-cid-l6lhmie6></path></g></svg><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><path fill="currentColor" d="M20.7 14.6A8.5 8.5 0 0 1 9.4 3.3a8.5 8.5 0 1 0 11.3 11.3z" data-astro-cid-l6lhmie6></path></svg></button><script type="module">document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let e=document.documentElement.dataset.theme===`dark`?`light`:`dark`;document.documentElement.dataset.theme=e,localStorage.setItem(`theme`,e)});</script></div></div><nav class="container" aria-label="主导航" data-astro-cid-nen7h5rs><ul data-astro-cid-nen7h5rs><li data-astro-cid-nen7h5rs><a href="/" data-astro-cid-nen7h5rs>首页</a></li><li data-astro-cid-nen7h5rs><a href="/archives/" data-astro-cid-nen7h5rs>归档</a></li><li data-astro-cid-nen7h5rs><a href="/categories/" data-astro-cid-nen7h5rs>分类</a></li><li data-astro-cid-nen7h5rs><a href="/tags/" data-astro-cid-nen7h5rs>标签</a></li><li data-astro-cid-nen7h5rs><a href="/projects/" data-astro-cid-nen7h5rs>项目</a></li><li data-astro-cid-nen7h5rs><a href="/schedule/" data-astro-cid-nen7h5rs>日程</a></li><li data-astro-cid-nen7h5rs><a href="/about/" data-astro-cid-nen7h5rs>关于</a></li></ul></nav></header><main class="container"><article class="post" data-pagefind-body data-astro-cid-yuursof3><header data-astro-cid-yuursof3><h1 data-pagefind-meta="title" data-astro-cid-yuursof3>计算机系统基础第二章习题</h1><div class="meta" data-astro-cid-vk7tuqbn><time datetime="2023-05-04T11:38:17.000Z" data-astro-cid-vk7tuqbn>2023-05-04</time><span data-astro-cid-vk7tuqbn>· 10 分钟</span><span data-astro-cid-vk7tuqbn>· <a href="/categories/计算机/" data-astro-cid-vk7tuqbn>计算机</a></span><span class="tags" data-astro-cid-vk7tuqbn><a class="chip" href="/tags/计算机系统基础/" data-astro-cid-vk7tuqbn>#计算机系统基础</a></span></div></header><details class="toc" open data-astro-cid-7k3pnqyz><summary data-astro-cid-7k3pnqyz>目录</summary><ol data-astro-cid-7k3pnqyz><li style="--indent:0" data-astro-cid-7k3pnqyz><a href="#第二章" data-astro-cid-7k3pnqyz>第二章</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#1" data-astro-cid-7k3pnqyz>1.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#2" data-astro-cid-7k3pnqyz>2.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#3" data-astro-cid-7k3pnqyz>3.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#4" data-astro-cid-7k3pnqyz>4.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#5" data-astro-cid-7k3pnqyz>5.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#6" data-astro-cid-7k3pnqyz>6.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#7" data-astro-cid-7k3pnqyz>7.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#8" data-astro-cid-7k3pnqyz>8.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#9" data-astro-cid-7k3pnqyz>9.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#10" data-astro-cid-7k3pnqyz>10.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#11" data-astro-cid-7k3pnqyz>11.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#12" data-astro-cid-7k3pnqyz>12.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#13" data-astro-cid-7k3pnqyz>13.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#14" data-astro-cid-7k3pnqyz>14.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#15" data-astro-cid-7k3pnqyz>15.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#16" data-astro-cid-7k3pnqyz>16.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#17" data-astro-cid-7k3pnqyz>17.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#18" data-astro-cid-7k3pnqyz>18.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#19" data-astro-cid-7k3pnqyz>19.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#20" data-astro-cid-7k3pnqyz>20.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#21" data-astro-cid-7k3pnqyz>21.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#22" data-astro-cid-7k3pnqyz>22.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#23" data-astro-cid-7k3pnqyz>23.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#24" data-astro-cid-7k3pnqyz>24.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#25" data-astro-cid-7k3pnqyz>25.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#26" data-astro-cid-7k3pnqyz>26.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#27" data-astro-cid-7k3pnqyz>27.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#28" data-astro-cid-7k3pnqyz>28.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#29" data-astro-cid-7k3pnqyz>29.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#30" data-astro-cid-7k3pnqyz>30.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#31" data-astro-cid-7k3pnqyz>31.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#32" data-astro-cid-7k3pnqyz>32.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#33" data-astro-cid-7k3pnqyz>33.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#34" data-astro-cid-7k3pnqyz>34.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#35" data-astro-cid-7k3pnqyz>35.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#36" data-astro-cid-7k3pnqyz>36.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#37" data-astro-cid-7k3pnqyz>37.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#38" data-astro-cid-7k3pnqyz>38.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#39" data-astro-cid-7k3pnqyz>39.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#40" data-astro-cid-7k3pnqyz>40.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#41" data-astro-cid-7k3pnqyz>41.</a></li></ol></details><script type="module">var e=new Map([...document.querySelectorAll(`.toc a`)].map(e=>[decodeURIComponent(e.hash.slice(1)),e])),t=new IntersectionObserver(t=>{for(let n of t)n.isIntersecting&&(e.forEach(e=>e.classList.remove(`active`)),e.get(n.target.id)?.classList.add(`active`))},{rootMargin:`0px 0px -75% 0px`});e.forEach((e,n)=>{let r=document.getElementById(n);r&&t.observe(r)});</script><div class="prose" data-astro-cid-yuursof3><h1 id="第二章">第二章</h1>
+<h2 id="1">1.</h2>
+<p><strong>真值</strong>: 机器数真正的值<br>
+<strong>机器数</strong>: 数值数据在计算机内部编码表示后的数<br>
+<strong>数值数据</strong>: 用来表示数量的多少, 可比较其大小, 分为整数和实数, 整数又分为无符号整数和带符号整数<br>
+<strong>非数值数据</strong>: 没有大小之分的位串, 不表示数量的多少, 主要用来表示字符数据和逻辑数据</p>
+<!--more--> 
+<p><strong>无符号整数</strong>: 所有的二进位都用来表示数值而没有符号位<br>
+<strong>带符号整数</strong>: 用一个二进位表示符号<br>
+<strong>定点数</strong>: 小数点位置约定在固定位置<br>
+<strong>原码</strong>: 由符号位直接跟数值位构成<br>
+<strong>补码</strong>: 正数的补码符号为0, 数值部分是它本身; 负数的补码等于模于该负数绝对值之差<br>
+<strong>变形补码</strong>: 采用双符号位的补码表示方法<br>
+<strong>溢出</strong>: 当相加得到的和超出了n位数可表示的范围时, 剩下的低n位数不能正确表示运算<br>
+<strong>浮点数</strong>: 小数点位置约定为可浮动的数<br>
+<strong>尾数</strong>: 对于任意一个实数X, 可以表示为: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mi>S</mi></msup><mo>×</mo><mi>M</mi><mo>×</mo><msup><mi>R</mi><mi>E</mi></msup></mrow><annotation encoding="application/x-tex">X = (-1)^S\times M \times R^E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0913em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">1</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">S</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8413em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span></span></span></span></span></span></span></span><br>
+M是一个二进制定点小数, 称为数X的尾数<br>
+<strong>阶</strong>: E是一个二进制定点小数, 称为数X的阶或指数<br>
+<strong>阶码</strong>: 浮点数的阶都用一种称之为”移码”的编码方式。通常将阶的编码表示称为阶码<br>
+<strong>移码</strong>: 为了简化比较操作, 对数加上一个正的常数<br>
+<strong>阶码下溢</strong>: 阶数小于最小的阶<br>
+<strong>规格化数</strong>: 真致的尾数部分中最高位具有非零数字<br>
+<strong>左规</strong>: 尾数每左移一位, 阶码减1<br>
+<strong>右规</strong>: 尾数每右移一位, 阶码加1<br>
+<strong>非规格化数</strong>: 阶码为全0, 尾数最高位有一个或几个连续的0, 但不全为0<br>
+<strong>数字零</strong>: 根据浮点数的表示格式, 只要尾数为0, 阶码取任何值其值都为0, 这样的数被称为机器数<br>
+<strong>非数(NaN)</strong>: 没有定义的数<br>
+<strong>BCD码</strong>:十进制数采用二进制编码, 通过专门的十进制数运算指令进行处理<br>
+<strong>逻辑数</strong>: 将n位数据看成是由n个一位数据组成, 每个取值为0或1<br>
+<strong>ASCII码</strong>: 美国标准信息交换码<br>
+<strong>汉字输入码</strong>: 每个汉字用对应的按键进行的编码表示<br>
+<strong>汉字内码</strong>: 汉字在计算机内部存储的编码方式<br>
+<strong>机器字长</strong>: CPU内部用于整数运算的数据通路的宽度<br>
+<strong>大端方式</strong>: 将数据的最高有效字节存放在小地址单元中<br>
+<strong>小端方式</strong>: 将数据的最高有效字节存放在大地址单元中<br>
+<strong>最高有效位</strong>: 用最高有效字字节(Most Significant Bit/MSB)表示最高位<br>
+<strong>最高有效字节(MSB)</strong>: 以字节为一个排列基本单元表示时的最高位<br>
+<strong>最低有效位</strong>: 用最低有效字字节(Least Significant Bit/MSB)表示最低位<br>
+<strong>最低有效字节(LSB)</strong>: 以字节为一个排列基本单元表示时的最低位<br>
+<strong>掩码</strong>: 通过于给定的一个位模式进行按位与, 可以提取所需要的位, 这里的位模式称为”掩码”<br>
+<strong>算数位移</strong>: 左移时, 高位移出, 低位补0; 如果移出的高位不同于移位后的符号位, 也即, 若左移前、后符号位不同, 则发生”溢出”, 右移时, 低位移出, 高位补符号<br>
+<strong>逻辑位移</strong>: 左移时, 高位衣橱, 低位补0; 右移时, 低位移出, 高位补0<br>
+<strong>0扩展</strong>: 在短的无符号数前面添加足够的0<br>
+<strong>符号扩展</strong>: 在短的带符号整数前添加足够多的符号位<br>
+<strong>零标志ZF</strong>: 表示结果为0, 当结果的所有位都为0时，ZF=1<br>
+<strong>溢出标志</strong>: 表示带符号整数的加减运算发生溢出, 当X和Y‘的最高位相同且不同于结果的最高位时, OF=1<br>
+<strong>符号标志SF</strong>: 表示带符号整数加减运算结果的符号位, 直接取结果的最高位作为SF<br>
+<strong>进位/借位标志</strong>: 表示无符号数加减运算时的进/借位,加法时CF就应等于进位输出C; 减法时, 应将进位输出C取反来作为借位标志. 综合起来, 可得: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>F</mi><mo>=</mo><mi>S</mi><mi>u</mi><mi>b</mi><mo>⊕</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">CF = Sub \oplus C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal">u</span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⊕</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></p>
+<h2 id="2">2.</h2>
+<p>(1)<br>
+问题1</p>
+<ol>
+<li>二进制只有两种基本状态, 使用有两个稳定状态的物理器件就可以表示二进制数的每一位, 而制造有两个稳定状态的物理器件要比制造有多个稳定状态的物理器件容易很多。例如, 用高、低两个电位, 或用脉冲的有无、脉冲的正负极性等可以很方便、很可靠地表示”0”和”1”</li>
+<li>二进制的编码、计数和运算规则都很简单, 可用开关电路实现, 简便易行</li>
+<li>两个符号”1”和”0”正好于逻辑命题的两个值”真”和”假”相对应, 为计算机中实现逻辑运算和程序中的逻辑判断提供了便利的条件, 特别是能通过逻辑门电路方便地实现算数运算</li>
+</ol>
+<p>问题2<br>
+在计算机外部, 为了书写和阅读的方便, 采用八、十或十六进制表示形式</p>
+<p>(2)<br>
+常用的定点数编码方式有原码、补码、反码和移码, 源码用来表示浮点数的尾数部分, 补码用来表示带符号整数, 反码有时用作数码变换的中间表示形式或用于数据校验, 移码用于表示浮点数的阶数</p>
+<p>(3)<br>
+补码表示可以实现加减运算的统一, 即用加法来实现减法运算</p>
+<p>(4)<br>
+阶的位数决定了表示范围, 尾数决定了表示精度. 表示浮点数的两个定点数的位数有限, 尾数左移动, 阶数减1; 尾数右移, 阶数加1</p>
+<p>(5)<br>
+为了在浮点数运算中尽可能多地保留有效数字的位数, 使有效数字尽量占满尾数位数, 必须在运算过程中对浮点数进行”规格化”. 对浮点数的尾数进行规格化, 除了能得到尽量多的有效位数以外, 还可以使浮点数的表示具有唯一性. 有左规和右规两种规格化操作</p>
+<p>(6)<br>
+有时需要计算机内部能够表示和处理十进制数据, 以方便直接进行十进制的输入输出或直接用十进制数进行计算</p>
+<p>(7)<br>
+因为汉字数量巨大, 给汉字在计算机内部的表示、汉字的传输于交换、汉字的输入和输出等带来了一系列问题. 内码和字模码是二进制编码, 输入码不是二进制编码. 因为输入码需要对应键盘上的一个或几个按键, 因此码元是西文键盘中的某个按键; 汉字被输入到计算机内部后,需要进行存储、查找、传送, 因此需要用二进制编码; 汉字经过计算机处理后, 需要在屏幕上显示需要有对应的汉字字形,需要预先存放在计算机内</p>
+<h2 id="3">3.</h2>
+<p>(1) (25.8125)<sub>10</sub>=(11001.1101)<sub>2</sub>=(31.64)<sub>8</sub>=(19.d)<sub>16</sub><br>
+(2) (101101.011)<sub>2</sub>=(45.375)<sub>10</sub>=(55.3)<sub>8</sub>=(2d.6)<sub>16</sub>=(01000101.001111110101)<sub>8421</sub><br>
+(3) (010110010110.0011)<sub>8421</sub>=(596.3)<sub>10</sub>=(1001010100.01001100…)<sub>2</sub>=(254.4c…)<sub>16</sub><br>
+(4) (4e.c)<sub>16</sub>=(78.75)<sub>10</sub>=(1001110.1100)<sub>2</sub></p>
+<h2 id="4">4.</h2>
+<p>00001001 10001001 00000010 10000010 00010100 10010100 00000000 10000000</p>
+<h2 id="5">5.</h2>
+<p>00001001 11110111 00000001 11111111 00010100 11101100 00000000 00000000</p>
+<h2 id="6">6.</h2>
+<p>(1) -25 (2) -128 (3) 82 (4) -45</p>
+<h2 id="7">7.</h2>
+<p>(1) 4235  2155876491<br>
+(2) 4235 -2139090805<br>
+(3) 5.934499e-42 1.176088e-38</p>
+<h2 id="8">8.</h2>
+<table>
+<thead>
+<tr>
+<th>关系表达式</th>
+<th>运算类型</th>
+<th>结果</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 == 0U</td>
+<td>无符号整数</td>
+<td>1</td>
+<td>00…0B(0) > 00…0B(0)</td>
+</tr>
+<tr>
+<td>-1 &#x3C; 0</td>
+<td>带符号整数</td>
+<td>1</td>
+<td>11…1B(-1) &#x3C; 00…0B(0)</td>
+</tr>
+<tr>
+<td>-1 &#x3C; 0U</td>
+<td>无符号整数</td>
+<td>0</td>
+<td>11…1B(2<sup>32</sup>-1) > 00…0B(0)</td>
+</tr>
+<tr>
+<td>2147483647 > -2147484647 - 1</td>
+<td>带符号整数</td>
+<td>1</td>
+<td>011…1B(2<sup>31</sup>-1) > 100…0B(-2<sup>31</sup>)</td>
+</tr>
+<tr>
+<td>2147483637U > -2147483647 - 1</td>
+<td>无符号整数</td>
+<td>0</td>
+<td>011…1B(2<sup>31</sup>-1) &#x3C; 100…0B(2<sup>31</sup>)</td>
+</tr>
+<tr>
+<td>2147483637 > (int) 2147483648U</td>
+<td>带符号整数</td>
+<td>1</td>
+<td>011…1B(2<sup>31</sup>-1) > 100…0B(-2<sup>31</sup>)</td>
+</tr>
+<tr>
+<td>-1 > -2</td>
+<td>带符号整数</td>
+<td>1</td>
+<td>111…1B(-1) > 111…0B(-2)</td>
+</tr>
+<tr>
+<td>(unsigned) -1 > -2</td>
+<td>无符号整数</td>
+<td>1</td>
+<td>111…1B(2<sup>32</sup>-1) > 111…0B(2<sup>32</sup>-2)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9">9.</h2>
+<p>(1) ffff8000H (2) 020aH (3) fffaH<br>
+(4) 40H       (5) bf8ccccdH (6) 4025000000000000</p>
+<h2 id="10">10.</h2>
+<p>(1) -65530 (2) -8196 (3) 4294967290<br>
+(4) * (5) -800.0 (6) -10.25</p>
+<h2 id="11">11.</h2>
+<p>mystring1 = hello, world\n<br>
+mystring2 = we are happy!</p>
+<h2 id="12">12.</h2>
+<p>char *mystring1: 2EH 2FH 6DH 79H 66H 69H 6CH 65H<br>
+char *mystring2: 4FH 4BH 2CH 20H 67H 6FH 6FH 64H 21H</p>
+<h2 id="13">13.</h2>
+<ol>
+<li>*x: a, *y: a^b</li>
+<li>*x: b, *y: a^b</li>
+<li>*x: b, *y: a</li>
+</ol>
+<h2 id="14">14.</h2>
+<p>当len为奇数时, 中间值会变为0. 最后一次循环left和right都取中间值. 最后一次循环中调用xor_swap函数后的返回值是0. 将<code>left&#x3C;=right</code>改为<code>left&#x3C;right</code>可以消除该问题</p>
+<h2 id="15">15.</h2>
+<table>
+<thead>
+<tr>
+<th><code>x</code></th>
+<th><code>y</code></th>
+<th><code>x^y</code></th>
+<th><code>x&#x26;y</code></th>
+<th><code>x|y</code></th>
+<th><code>~x|~y</code></th>
+<th><code>x&#x26;!y</code></th>
+<th><code>x&#x26;&#x26;y</code></th>
+<th><code>x||y</code></th>
+<th><code>!x||!y</code></th>
+<th><code>x&#x26;&#x26;~y</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x5F</code></td>
+<td><code>0xA0</code></td>
+<td><code>0xFF</code></td>
+<td><code>0x00</code></td>
+<td><code>0xFF</code></td>
+<td><code>0xFF</code></td>
+<td><code>0x00</code></td>
+<td><code>0x01</code></td>
+<td><code>0x01</code></td>
+<td><code>0x00</code></td>
+<td><code>0x01</code></td>
+</tr>
+<tr>
+<td><code>0xC7</code></td>
+<td><code>0xF0</code></td>
+<td><code>0x37</code></td>
+<td><code>0xC0</code></td>
+<td><code>0xF7</code></td>
+<td><code>0x3F</code></td>
+<td><code>0x00</code></td>
+<td><code>0x01</code></td>
+<td><code>0x01</code></td>
+<td><code>0x00</code></td>
+<td><code>0x01</code></td>
+</tr>
+<tr>
+<td><code>0x07</code></td>
+<td><code>0x55</code></td>
+<td><code>0x52</code></td>
+<td><code>0x05</code></td>
+<td><code>0x57</code></td>
+<td><code>0xFA</code></td>
+<td><code>0x00</code></td>
+<td><code>0x01</code></td>
+<td><code>0x01</code></td>
+<td><code>0x00</code></td>
+<td><code>0x01</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="16">16.</h2>
+<p>(1) <code>(x>>(n-8))&#x3C;&#x3C;(n-8)</code><br>
+(2) <code>x &#x26; 0xFF</code><br>
+(3) <code>~(x | 0xFF)</code> 或 <code>((~x)>>8)&#x3C;&#x3C;8 或 ((x^ ~0xFF) >> 8) &#x3C;&#x3C; 8>></code><br>
+(4) <code>x | 0xFF</code></p>
+<h2 id="17">17.</h2>
+<p><code>0x1b8</code>: <code>440</code><br>
+<code>0xfffffe58</code>: <code>-424</code><br>
+<code>0xfffffe74</code>: <code>-396</code><br>
+<code>0xfffffec8</code>: <code>-312</code><br>
+<code>0xfffffeec</code>: <code>-276</code></p>
+<h2 id="18">18.</h2>
+<p>当str2的长度大于str1时不正确, 因为所有的类型都转换为<code>unsigned int</code>. 应该将<code>strlen(str1) - strlen(str2) > 0</code>改为<code>strlen(str1) > strlen(str2)</code></p>
+<h2 id="19">19.</h2>
+<table>
+<tbody><tr>
+<th colspan="2">w</th>
+<th colspan="2">func1(w)</th>
+<th colspan="2">func2(w)</th>
+</tr>
+<tr>
+<td>机器数</td><td>值</td>
+<td>机器数</td><td>值</td>
+<td>机器数</td><td>值</td>
+</tr>
+<tr>
+<td>0x0000007f</td><td>127</td>
+<td>0x0000007f</td><td>127</td>
+<td>0x0000007f</td><td>127</td>
+</tr>
+<tr>
+<td><code>0x00000080</code></td><td><code>128</code></td>
+<td><code>0x00000080</code></td><td>128</td>
+<td><code>0xffffff80</code></td><td>-128</td>
+</tr>
+<tr>
+<td><code>0x000000ff</code></td><td>255</td>
+<td><code>0x000000ff</code></td><td>255</td>
+<td><code>0xffffffff</code></td><td>-1</td>
+</tr>
+<tr>
+<td>0x00000100</td><td>256</td>
+<td>0x00000000</td><td>0</td>
+<td>0x00000000</td><td>0</td>
+</tr>
+</tbody></table>
+<h2 id="20">20.</h2>
+<table>
+<tbody><tr>
+<th rowspan="2">模式</th>
+<th colspan="2">x</th>
+<th colspan="2">y</th>
+<th colspan="2">x*y(截断前)</th>
+<th colspan="2">x*y(截断后)</th>
+</tr>
+<tr>
+<td>机器数</td><td>值</td>
+<td>机器数</td><td>值</td>
+<td>机器数</td><td>值</td>
+<td>机器数</td><td>值</td>
+</tr>
+<tr>
+<td>无符号</td>
+<td>110</td><td>6</td>
+<td>010</td><td>2</td>
+<td>001100</td><td>12</td>
+<td>100</td><td>4</td>
+</tr>
+<tr>
+<td>带符号</td>
+<td>110</td><td>-2</td>
+<td>010</td><td>2</td>
+<td>111100</td><td>-4</td>
+<td>100</td><td>4</td>
+</tr>
+<tr>
+<td>无符号</td>
+<td>001</td><td>1</td>
+<td>111</td><td>7</td>
+<td>000111</td><td>7</td>
+<td>111</td><td>7</td>
+</tr>
+<tr>
+<td>带符号</td>
+<td>001</td><td>1</td>
+<td>111</td><td>-1</td>
+<td>111111</td><td>-1</td>
+<td>111</td><td>-1</td>
+</tr>
+<tr>
+<td>无符号</td>
+<td>111</td><td>7</td>
+<td>111</td><td>7</td>
+<td>110001</td><td>49</td>
+<td>001</td><td>1</td>
+</tr>
+<tr>
+<td>带符号</td>
+<td>111</td><td>-1</td>
+<td>111</td><td>-1</td>
+<td>000001</td><td>1</td>
+<td>001</td><td>1</td>
+</tr>
+</tbody></table>
+<h2 id="21">21.</h2>
+<p><code>M = 15</code>, <code>N = 4</code></p>
+<h2 id="22">22.</h2>
+<p>(1) 0~2<sup>16</sup>-1<br>
+(2) 2<sup>-1</sup>~(1-2<sup>-17</sup>)<br>
+(3) -2<sup>-15</sup>~2<sup>15</sup>-1<br>
+(4) -2<sup>-15</sup>~2<sup>15</sup>-1<br>
+(5) 2<sup>-129</sup>~(1-2<sup>-8</sup>)*2<sup>127</sup></p>
+<h2 id="23">23.</h2>
+<p><code>+1.75: 0x3fe00000</code><br>
+<code>+19: 0x41980000</code><br>
+<code>-1/8: 0xbe000000</code><br>
+<code>258: 0x43810000</code></p>
+<h2 id="24">24.</h2>
+<p>32位补码: <code>0x00001002</code><br>
+IEEE 754单精度浮点格式: <code>0x45801000</code><br>
+浮点数的尾数的前12位和32位补码的后12为一致, 因为4098是正数, 其补码和原码一致</p>
+<h2 id="25">25.</h2>
+<p>32位补码: <code>0x80000001</code><br>
+IEEE 754单精度浮点格式: <code>0xcf000000</code></p>
+<h2 id="26">26.</h2>
+<table>
+<tbody><tr>
+<th rowspan="2">项目</th>
+<th rowspan="2">阶码</th>
+<th rowspan="2">尾数</th>
+<th colspan="2">单精度</th>
+<th colspan="2">双精度</th>
+</tr>
+<tr>
+<td>以2的幂次表示的值</td>
+<td>以10的幂次表示的值</td>
+<td>以2的幂次表示的值</td>
+<td>以10的幂次表示的值</td>
+</tr>
+<tr>
+<td>0</td><td><code>00000000</code></td><td><code>0...00</code></td>
+<td>0</td><td>0</td>
+<td>0</td><td>0</td>
+</tr>
+<tr>
+<td>1</td><td><code>01111111</code></td><td><code>0...00</code></td>
+<td>1×2<sup>0</sup></td><td>1×2<sup>0</sup></td>
+<td>1×2<sup>0</sup></td><td>1×2<sup>0</sup></td>
+</tr>
+<tr>
+<td>最大规格化数</td><td><code>11111110</code></td><td><code>1...11</code></td>
+<td>(2-2<sup>-23</sup>)×2<sup>127</sup></td><td>3.4×10<sup>38</sup></td>
+<td>(2-2<sup>-52</sup>)×2<sup>1023</sup></td><td>1.8×10<sup>308</sup></td>
+</tr>
+<tr>
+<td>最小规格化数</td><td><code>00000001</code></td><td><code>00...0</code></td>
+<td>1×2<sup>-126</sup></td><td>1.2×10<sup>-38</sup></td>
+<td>1×2<sup>-1022</sup></td><td>2.2×10<sup>-308</sup></td>
+</tr>
+<tr>
+<td>最大非规格化数</td><td><code>00000000</code></td><td><code>11...1</code></td>
+<td>(1-2<sup>-23</sup>)×2<sup>-126</sup></td><td>1.2×10<sup>-38</sup></td>
+<td>(1-2<sup>-52</sup>)×2<sup>-1022</sup></td><td>2.2×10<sup>-308</sup></td>
+</tr>
+<tr>
+<td>最小非规格化数</td><td><code>00000000</code></td><td><code>00...1</code></td>
+<td>1×2<sup>-149</sup></td><td>1.4×10<sup>-45</sup></td>
+<td>1×2<sup>-1074</sup></td><td>5.0×10<sup>-324</sup></td>
+</tr>
+<tr>
+<td>+∞</td><td><code>11111111</code></td><td><code>00000000</code></td>
+<td></td><td></td>
+<td></td><td></td>
+</tr>
+<tr>
+<td>NaN</td><td><code>11111111</code></td><td>≠<code>00000000</code></td>
+<td></td><td></td>
+<td></td><td></td>
+</tr>
+</tbody></table>
+<h2 id="27">27.</h2>
+<p>E=<code>01000101</code> <code>01000101</code><br>
+e=<code>01100101</code> <code>11100101</code><br>
+7=<code>00110111</code> <code>00110111</code><br>
+G=<code>01000111</code> <code>11000111</code><br>
+Z=<code>01011010</code> <code>11011010</code></p>
+<h2 id="28">28.</h2>
+<p>大端模式</p>
+<table>
+<thead>
+<tr>
+<th>100</th>
+<th>101</th>
+<th>102</th>
+<th>103</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>be</td>
+<td>00</td>
+<td>00</td>
+<td>00</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>108</th>
+<th>109</th>
+<th>110</th>
+<th>111</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>40</td>
+<td>f0</td>
+<td>00</td>
+<td>00</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>112</th>
+<th>113</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>64</td>
+<td>00</td>
+</tr>
+<tr>
+<td>小端模式</td>
+<td></td>
+</tr>
+<tr>
+<td>100</td>
+<td>101</td>
+</tr>
+<tr>
+<td>---</td>
+<td>---</td>
+</tr>
+<tr>
+<td>00</td>
+<td>00</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>108</th>
+<th>109</th>
+<th>110</th>
+<th>111</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00</td>
+<td>00</td>
+<td>f0</td>
+<td>40</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>112</th>
+<th>113</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00</td>
+<td>64</td>
+</tr>
+</tbody>
+</table>
+<h2 id="29">29.</h2>
+<table>
+<thead>
+<tr>
+<th>表示</th>
+<th>X</th>
+<th>x</th>
+<th>Y</th>
+<th>y</th>
+<th>X+Y</th>
+<th>x+y</th>
+<th>OF</th>
+<th>SF</th>
+<th>CF</th>
+<th>X-Y</th>
+<th>x-y</th>
+<th>OF</th>
+<th>SF</th>
+<th>CF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无符号</td>
+<td><code>0xB0</code></td>
+<td>176</td>
+<td><code>0x8C</code></td>
+<td>140</td>
+<td><code>0x3C</code></td>
+<td>60</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td><code>0x24</code></td>
+<td>36</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>带符号</td>
+<td><code>0xB0</code></td>
+<td>-80</td>
+<td><code>0x8C</code></td>
+<td>-116</td>
+<td><code>0x3C</code></td>
+<td>60</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td><code>0x24</code></td>
+<td>36</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>无符号</td>
+<td><code>0x7E</code></td>
+<td>126</td>
+<td><code>0x5D</code></td>
+<td>93</td>
+<td><code>0xDB</code></td>
+<td>219</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td><code>0x21</code></td>
+<td>33</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>带符号</td>
+<td><code>0x7E</code></td>
+<td>126</td>
+<td><code>0x5D</code></td>
+<td>93</td>
+<td><code>0xDB</code></td>
+<td>-37</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td><code>0x21</code></td>
+<td>33</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<h2 id="30">30.</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>int ch_mul_overflow(int x, int y)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  int z = x * y;</span></span>
+<span class="line"><span>  long long int lx = x;</span></span>
+<span class="line"><span>  long long int ly = y;</span></span>
+<span class="line"><span>  long long int lz = lx * ly;</span></span>
+<span class="line"><span>  return (lz == (((long long int)z &#x3C;&#x3C; 32) >> 32)) ? 0 : 1;</span></span>
+<span class="line"><span>}</span></span>
+<span class="line"><span></span></span></code></pre>
+<h2 id="31">31.</h2>
+<p>不能, 函数传参时依旧会截断, 应该写一个判断<code>count &#x3C; 0x3fffffff</code></p>
+<h2 id="32">32.</h2>
+<p><code>x>>6 - x>>3 - x</code></p>
+<h2 id="33">33.</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>int div32(int x)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  int b = (x >> 31) &#x26; 0x1f;</span></span>
+<span class="line"><span>  return (x + b) >> 5;</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<h2 id="34">34.</h2>
+<p>(1) FALSE, <code>ox0000ffff</code><br>
+(2) FALSE, <code>0x80000000</code><br>
+(3) TRUE, x与-x必然有一个小于等于0, 且<code>0x80000000</code>也成立<br>
+(4) FALSE, <code>0x80000000</code><br>
+(5) TRUE, 当<code>x = 0xf</code>时, <code>(x &#x3C;&#x3C; 28)</code>符号位为1<br>
+(6) FALSE, <code>y = 0x80000000</code><br>
+(7) FALSE, <code>x = 0, y = 0</code><br>
+(8) TRUE, 无符号和有符号的运算一致<br>
+(9) TRUE, 右移会损失位数<br>
+(10) TRUE, 左移和乘等价<br>
+(11) FALSE, <code>x = -1, y = -1</code><br>
+(12) TRUE, 运算后的类型会转化为无符号整数, 乘法的低位相等<br>
+(13) TRUE, 无符号和有符号的运算一致<br>
+(14) TRUE, 取反和原类型相加等于<code>0xffffffff</code></p>
+<h2 id="35">35.</h2>
+<p>(1) TRUE, 浮点满足该等式<br>
+(2) FALSE, <code>x = 0xffffffff</code><br>
+(3) FALSE, <code>x = 0x40000000, y = 0x40000000</code><br>
+(4) TRUE, 双精度可以表示整数所有位<br>
+(5) TRUE, 双精度可以表示整数所有位<br>
+(6) FALSE, <code>dx = 0, dy = 1</code></p>
+<h2 id="36">36.</h2>
+<p>当尾数的整数部分出现进位时, 需要左规;当尾数的整数部分为0时, 需要右规. 左规时, 尾数左移, 阶数-1; 右规时, 尾数右移, 阶数+1</p>
+<h2 id="37">37.</h2>
+<p>通过阶码上溢判断</p>
+<h2 id="38">38.</h2>
+<p>浮点数: <code>0x800001</code><br>
+双精度: <code>0x10000000000001</code></p>
+<h2 id="39">39.</h2>
+<p>(1) 0.75+(-65.25) = 1.1×2<sup>-1</sup>-1.00000101×2<sup>6</sup> = (0.00000011-1.00000101)×2<sup>6</sup> = 1.0000001×2<sup>6</sup><br>
+(2) 0.75-(-65.25) = 1.1×2<sup>-1</sup>+1.00000101×2<sup>6</sup> = (0.00000011+1.00000101)×2<sup>6</sup> = 1.00001×2<sup>6</sup></p>
+<h2 id="40">40.</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>float fpower2(int x)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  unsigned exp, frac, u;</span></span>
+<span class="line"><span>  if (x &#x3C; -149)</span></span>
+<span class="line"><span>  {</span></span>
+<span class="line"><span>    exp = 0;</span></span>
+<span class="line"><span>    frac = 0;</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>  else if ( x &#x3C; -126)</span></span>
+<span class="line"><span>  {</span></span>
+<span class="line"><span>    exp = 0;</span></span>
+<span class="line"><span>    frac = (1 &#x3C;&#x3C; 24) >> (126 - x);</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>  else if ( x &#x3C; 126 )</span></span>
+<span class="line"><span>  {</span></span>
+<span class="line"><span>    exp = 127 + x;</span></span>
+<span class="line"><span>    frac = 0;</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>  else</span></span>
+<span class="line"><span>  {</span></span>
+<span class="line"><span>    exp = 255;</span></span>
+<span class="line"><span>    frac = 0;</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>  u = exp &#x3C;&#x3C; 23 | frac;</span></span>
+<span class="line"><span>  return u2f(u);</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<h2 id="41">41.</h2>
+<p>(1)</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>int is_nan(float_bits f) {return (((f &#x3C;&#x3C; 1) >> 24) == 0xff) &#x26;&#x26; ((f &#x3C;&#x3C; 9) != 0);}</span></span>
+<span class="line"><span>int is_inf(float_bits f) {return (((f &#x3C;&#x3C; 1) >> 24) == 0xff) &#x26;&#x26; ((f &#x3C;&#x3C; 9) == 0);}</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>float_bits float_abs(float_bits f)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  if (is_nan(f))</span></span>
+<span class="line"><span>    return f;</span></span>
+<span class="line"><span>  else</span></span>
+<span class="line"><span>    return f &#x26; 0x7fffffff;</span></span>
+<span class="line"><span>}</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>float_bits float_neg(float_bits f)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  if (is_nan(f))</span></span>
+<span class="line"><span>    return f;</span></span>
+<span class="line"><span>  else</span></span>
+<span class="line"><span>    return f ^ 0x80000000;</span></span>
+<span class="line"><span>}</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>float_bits get_in(float_bits frac)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  int out, lsb;</span></span>
+<span class="line"><span>  out = frac &#x26; 1;</span></span>
+<span class="line"><span>  lsb = (frac &#x26; 2) >> 1;</span></span>
+<span class="line"><span>  return (out == 1) &#x26;&#x26; (lsb == 1) ? 1 : 0;</span></span>
+<span class="line"><span>}</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>float_bits make_float(float_bits sign, float_bits exp, float_bits frac, float_bits in)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  return ((sign &#x3C;&#x3C; 31) | (exp &#x3C;&#x3C; 23) | frac) + in;</span></span>
+<span class="line"><span>}</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>void split_float(float_bits f, float_bits *sign, float_bits *exp, float_bits *frac)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  *exp = (f &#x26; 0x7fffffff) >> 23;</span></span>
+<span class="line"><span>  *frac = f &#x26; 0x007fffff;</span></span>
+<span class="line"><span>  *sign = f >> 31;</span></span>
+<span class="line"><span>}</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>float_bits float_half(float_bits f)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  float_bits sign, exp, frac;</span></span>
+<span class="line"><span>  split_float(f, &#x26;sign, &#x26;exp, &#x26;frac);</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>  int in;</span></span>
+<span class="line"><span>  if (exp == 0)</span></span>
+<span class="line"><span>  {</span></span>
+<span class="line"><span>    in = get_in(frac);</span></span>
+<span class="line"><span>    frac >>= 1;</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>  else if (exp == 1)</span></span>
+<span class="line"><span>  {</span></span>
+<span class="line"><span>    exp = 0;</span></span>
+<span class="line"><span>    frac = frac &#x26; 0x00800000;</span></span>
+<span class="line"><span>    in = get_in(frac);</span></span>
+<span class="line"><span>    frac >>= 1;</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>  else if (exp &#x3C; 255)</span></span>
+<span class="line"><span>  {</span></span>
+<span class="line"><span>    exp -= 1;</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>  return make_float(sign, exp, frac, in);</span></span>
+<span class="line"><span>}</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>float_bits float_twice(float_bits f)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  float_bits sign, exp, frac;</span></span>
+<span class="line"><span>  split_float(f, &#x26;sign, &#x26;exp, &#x26;frac);</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>  if (exp == 0)</span></span>
+<span class="line"><span>  {</span></span>
+<span class="line"><span>    frac &#x3C;&#x3C;= 1;</span></span>
+<span class="line"><span>    return ((sign &#x3C;&#x3C; 31) | frac);</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>  else if (exp &#x3C; 254)</span></span>
+<span class="line"><span>  {</span></span>
+<span class="line"><span>    exp += 1;</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>  else if (exp == 254)</span></span>
+<span class="line"><span>  {</span></span>
+<span class="line"><span>    exp += 1;</span></span>
+<span class="line"><span>    frac = 0;</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>  return make_float(sign, exp, frac, 0);</span></span>
+<span class="line"><span>}</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>void split_int(int i, float_bits *sign, float_bits *val)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  unsigned ui = i;</span></span>
+<span class="line"><span>  *sign = ui >> 31;</span></span>
+<span class="line"><span> if (0 == *sign)</span></span>
+<span class="line"><span>  *val = ui;</span></span>
+<span class="line"><span> else</span></span>
+<span class="line"><span>  *val = ~ui + 1; </span></span>
+<span class="line"><span>}</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>int get_bits(float_bits i)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  int bits_num = 0;</span></span>
+<span class="line"><span>  while (i > 0)</span></span>
+<span class="line"><span>  {</span></span>
+<span class="line"><span>    bits_num += 1;</span></span>
+<span class="line"><span>    i >>= 1;</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>  return bits_num;</span></span>
+<span class="line"><span>}</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>float_bits get_in_nbits(float_bits val, int n)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  float_bits out, lsb;</span></span>
+<span class="line"><span>  float_bits half = 1 &#x3C;&#x3C; (n - 1);</span></span>
+<span class="line"><span>  out = val &#x26; (0xffffffff >> (32 - n));</span></span>
+<span class="line"><span>  lsb = (val &#x26; (0xffffffff >> (32 - n - 1))) >> n;</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>  if (out &#x3C; half)</span></span>
+<span class="line"><span>    return 0;</span></span>
+<span class="line"><span>  else if (out > half)</span></span>
+<span class="line"><span>    return 1;</span></span>
+<span class="line"><span>  else</span></span>
+<span class="line"><span>    return lsb ? 1 : 0;</span></span>
+<span class="line"><span>}</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>float_bits float_i2f(int i)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  float_bits sign, val;</span></span>
+<span class="line"><span>  float_bits exp, frac, in;</span></span>
+<span class="line"><span>  int bits_num;</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>  split_int(i, &#x26;sign, &#x26;val);</span></span>
+<span class="line"><span>  bits_num  = get_bits(val);</span></span>
+<span class="line"><span>  /* printf("sign = %d, val = %d, bits_num = %d\n", sign, val, bits_num); */</span></span>
+<span class="line"><span>  if (i == 0)</span></span>
+<span class="line"><span>    return 0;</span></span>
+<span class="line"><span>  else if (bits_num &#x3C; 25)</span></span>
+<span class="line"><span>  {</span></span>
+<span class="line"><span>    exp = 127 + bits_num - 1;</span></span>
+<span class="line"><span>    frac = (val &#x3C;&#x3C; (24 - bits_num)) &#x26; 0x007fffff;</span></span>
+<span class="line"><span>    in = 0;</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>  else</span></span>
+<span class="line"><span>  {</span></span>
+<span class="line"><span>    float_bits out_bits = bits_num - 24;</span></span>
+<span class="line"><span>    in = get_in_nbits(val, out_bits);</span></span>
+<span class="line"><span>    exp = 127 + bits_num - 1;</span></span>
+<span class="line"><span>    frac = (val >> out_bits) &#x26; 0x007fffff;</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>  return make_float(sign, exp, frac, in);</span></span>
+<span class="line"><span>}</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>int make_int(float_bits sign, float_bits val, float_bits in)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  if (0 == sign)</span></span>
+<span class="line"><span>    return val + in;</span></span>
+<span class="line"><span>  else</span></span>
+<span class="line"><span>    return ~val + 1 + in;</span></span>
+<span class="line"><span>}</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>int float_f2i(float_bits f)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  float_bits sign, exp, frac;</span></span>
+<span class="line"><span>  float_bits val, in;</span></span>
+<span class="line"><span>  split_float(f, &#x26;sign, &#x26;exp, &#x26;frac);</span></span>
+<span class="line"><span>  if (exp == 0)</span></span>
+<span class="line"><span>    return 0;</span></span>
+<span class="line"><span>  else if (exp > 30 + 127)</span></span>
+<span class="line"><span>    return 0x80000000;</span></span>
+<span class="line"><span>  else if (exp > 22 + 127)</span></span>
+<span class="line"><span>  {</span></span>
+<span class="line"><span>    val = (frac | 0x00800000) &#x3C;&#x3C; (exp - 127 - 23);</span></span>
+<span class="line"><span>    in = 0;</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>  else</span></span>
+<span class="line"><span>  {</span></span>
+<span class="line"><span>    float_bits out_bits = 23 - (exp - 127);</span></span>
+<span class="line"><span>    val = frac | 0x00800000;</span></span>
+<span class="line"><span>    in = get_in_nbits(val, out_bits);</span></span>
+<span class="line"><span>    val >>= out_bits;</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>  return make_int(sign, val, in);</span></span>
+<span class="line"><span>}</span></span></code></pre></div></article><nav class="adjacent" aria-label="相邻文章" data-astro-cid-yuursof3><a href="/2023/05/04/计算机系统基础第三章习题/" data-astro-cid-yuursof3><small data-astro-cid-yuursof3>← 较新</small><span data-astro-cid-yuursof3>计算机系统基础第三章习题</span></a><a class="older" href="/2023/04/18/安装amber22的坑/" data-astro-cid-yuursof3><small data-astro-cid-yuursof3>较早 →</small><span data-astro-cid-yuursof3>安装amber22的坑</span></a></nav></main><footer class="container" data-astro-cid-jo6i4kqk><p data-astro-cid-jo6i4kqk><a href="https://github.com/wuyichao71" data-astro-cid-jo6i4kqk>GitHub</a> · <a href="mailto:wuyichao71@126.com" data-astro-cid-jo6i4kqk>Email</a> · <a href="/rss.xml" data-astro-cid-jo6i4kqk>RSS</a></p><p class="muted" data-astro-cid-jo6i4kqk>© 2022–2026 Yichao Wu (hapo) · 内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" data-astro-cid-jo6i4kqk>CC BY-NC-SA 4.0</a> 许可</p></footer></body></html><script type="module">for(let e of document.querySelectorAll(`.prose pre`)){let t=document.createElement(`button`);t.className=`copy-btn`,t.type=`button`,t.textContent=`复制`,t.addEventListener(`click`,async()=>{await navigator.clipboard.writeText(e.querySelector(`code`)?.innerText??``),t.textContent=`已复制`,setTimeout(()=>t.textContent=`复制`,1500)}),e.append(t)}</script>

@@ -1,0 +1,729 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>计算机系统基础第三章习题 | Hapo&#39;s blog</title><meta name="description" content="第三章 1. 机器语言程序 : 由若干条机器指令组成的序列 机器指令 : 介于微指令和伪指令之间的指令, 处于硬件和软件的交界面 汇编语言 : 与机器语言一一对应的符号化表示语言 汇编指令 : 用若干个助记符表表示的与机器指令一一对应的指令"><meta name="author" content="Yichao Wu (hapo)"><link rel="canonical" href="https://wuyichao71.github.io/2023/05/04/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E7%AC%AC%E4%B8%89%E7%AB%A0%E4%B9%A0%E9%A2%98/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Hapo's blog" href="/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="article"><meta property="og:title" content="计算机系统基础第三章习题"><meta property="og:description" content="第三章 1. 机器语言程序 : 由若干条机器指令组成的序列 机器指令 : 介于微指令和伪指令之间的指令, 处于硬件和软件的交界面 汇编语言 : 与机器语言一一对应的符号化表示语言 汇编指令 : 用若干个助记符表表示的与机器指令一一对应的指令"><meta property="og:url" content="https://wuyichao71.github.io/2023/05/04/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E7%AC%AC%E4%B8%89%E7%AB%A0%E4%B9%A0%E9%A2%98/"><meta property="og:site_name" content="Hapo's blog"><meta name="theme-color" content="#fdfdfc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)"><script>
+      document.documentElement.dataset.theme =
+        localStorage.getItem('theme') ??
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script><link rel="stylesheet" href="/_astro/katex.Cp-YI5mj.css"><link rel="stylesheet" href="/_astro/Base.vlBeQxSb.css"><style>.meta[data-astro-cid-vk7tuqbn]{color:var(--muted);flex-wrap:wrap;align-items:center;gap:.15rem .45rem;font-size:.88rem;display:flex}.meta[data-astro-cid-vk7tuqbn]>span[data-astro-cid-vk7tuqbn]>a[data-astro-cid-vk7tuqbn]{color:var(--muted)}.meta[data-astro-cid-vk7tuqbn]>span[data-astro-cid-vk7tuqbn]>a[data-astro-cid-vk7tuqbn]:hover{color:var(--accent)}.tags[data-astro-cid-vk7tuqbn]{flex-wrap:wrap;gap:.3rem;margin-left:.2rem;display:inline-flex}
+.toc[data-astro-cid-7k3pnqyz]{border:1px solid var(--border);border-radius:8px;margin:0 0 2rem;padding:.7rem 1rem;font-size:.9rem}summary[data-astro-cid-7k3pnqyz]{cursor:pointer;color:var(--muted);font-weight:600}ol[data-astro-cid-7k3pnqyz]{margin:.5rem 0 0;padding:0;list-style:none}li[data-astro-cid-7k3pnqyz]{padding-left:calc(var(--indent) * 1.1rem);line-height:1.7}a[data-astro-cid-7k3pnqyz]{color:var(--fg)}a[data-astro-cid-7k3pnqyz]:hover{color:var(--accent)}@media (width>=1280px){.toc[data-astro-cid-7k3pnqyz]{top:8rem;left:calc(50% + var(--max) / 2 + 1.5rem);border:0;width:15rem;max-height:calc(100vh - 10rem);padding:0;position:fixed;overflow-y:auto}.toc[data-astro-cid-7k3pnqyz] summary[data-astro-cid-7k3pnqyz]{pointer-events:none;list-style:none}.toc[data-astro-cid-7k3pnqyz] summary[data-astro-cid-7k3pnqyz]::-webkit-details-marker{display:none}a[data-astro-cid-7k3pnqyz].active{color:var(--accent);font-weight:600}}.post[data-astro-cid-yuursof3] header[data-astro-cid-yuursof3]{margin:2.2rem 0 1.6rem}h1[data-astro-cid-yuursof3]{margin:0 0 .5rem;font-size:1.85rem;line-height:1.3}.adjacent[data-astro-cid-yuursof3]{border-top:1px solid var(--border);grid-template-columns:1fr 1fr;gap:1rem;margin-top:3rem;padding-top:1.2rem;display:grid}.adjacent[data-astro-cid-yuursof3] a[data-astro-cid-yuursof3]{color:var(--fg);flex-direction:column;display:flex}.adjacent[data-astro-cid-yuursof3] a[data-astro-cid-yuursof3]:hover{color:var(--accent);text-decoration:none}.adjacent[data-astro-cid-yuursof3] small[data-astro-cid-yuursof3]{color:var(--muted)}.adjacent[data-astro-cid-yuursof3] .older[data-astro-cid-yuursof3]{text-align:right}
+</style></head><body><header class="site-header" data-astro-cid-nen7h5rs><div class="container bar" data-astro-cid-nen7h5rs><a class="brand" href="/" data-astro-cid-nen7h5rs>Hapo&#39;s blog</a><div class="right" data-astro-cid-nen7h5rs><a class="icon" href="/search/" aria-label="搜索" title="搜索" data-astro-cid-nen7h5rs><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-nen7h5rs><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-nen7h5rs></circle><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-nen7h5rs></path></svg></a><button id="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色模式" data-astro-cid-l6lhmie6><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><circle cx="12" cy="12" r="4.5" fill="currentColor" data-astro-cid-l6lhmie6></circle><g stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-l6lhmie6><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" data-astro-cid-l6lhmie6></path></g></svg><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><path fill="currentColor" d="M20.7 14.6A8.5 8.5 0 0 1 9.4 3.3a8.5 8.5 0 1 0 11.3 11.3z" data-astro-cid-l6lhmie6></path></svg></button><script type="module">document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let e=document.documentElement.dataset.theme===`dark`?`light`:`dark`;document.documentElement.dataset.theme=e,localStorage.setItem(`theme`,e)});</script></div></div><nav class="container" aria-label="主导航" data-astro-cid-nen7h5rs><ul data-astro-cid-nen7h5rs><li data-astro-cid-nen7h5rs><a href="/" data-astro-cid-nen7h5rs>首页</a></li><li data-astro-cid-nen7h5rs><a href="/archives/" data-astro-cid-nen7h5rs>归档</a></li><li data-astro-cid-nen7h5rs><a href="/categories/" data-astro-cid-nen7h5rs>分类</a></li><li data-astro-cid-nen7h5rs><a href="/tags/" data-astro-cid-nen7h5rs>标签</a></li><li data-astro-cid-nen7h5rs><a href="/projects/" data-astro-cid-nen7h5rs>项目</a></li><li data-astro-cid-nen7h5rs><a href="/schedule/" data-astro-cid-nen7h5rs>日程</a></li><li data-astro-cid-nen7h5rs><a href="/about/" data-astro-cid-nen7h5rs>关于</a></li></ul></nav></header><main class="container"><article class="post" data-pagefind-body data-astro-cid-yuursof3><header data-astro-cid-yuursof3><h1 data-pagefind-meta="title" data-astro-cid-yuursof3>计算机系统基础第三章习题</h1><div class="meta" data-astro-cid-vk7tuqbn><time datetime="2023-05-04T11:38:26.000Z" data-astro-cid-vk7tuqbn>2023-05-04</time><span data-astro-cid-vk7tuqbn>· 11 分钟</span><span data-astro-cid-vk7tuqbn>· <a href="/categories/计算机/" data-astro-cid-vk7tuqbn>计算机</a></span><span class="tags" data-astro-cid-vk7tuqbn><a class="chip" href="/tags/计算机系统基础/" data-astro-cid-vk7tuqbn>#计算机系统基础</a></span></div></header><details class="toc" open data-astro-cid-7k3pnqyz><summary data-astro-cid-7k3pnqyz>目录</summary><ol data-astro-cid-7k3pnqyz><li style="--indent:0" data-astro-cid-7k3pnqyz><a href="#第三章" data-astro-cid-7k3pnqyz>第三章</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#1" data-astro-cid-7k3pnqyz>1.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#2" data-astro-cid-7k3pnqyz>2.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#3" data-astro-cid-7k3pnqyz>3.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#4" data-astro-cid-7k3pnqyz>4.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#5" data-astro-cid-7k3pnqyz>5.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#6" data-astro-cid-7k3pnqyz>6.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#7" data-astro-cid-7k3pnqyz>7.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#8" data-astro-cid-7k3pnqyz>8.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#9" data-astro-cid-7k3pnqyz>9.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#10" data-astro-cid-7k3pnqyz>10.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#11" data-astro-cid-7k3pnqyz>11.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#12" data-astro-cid-7k3pnqyz>12.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#13" data-astro-cid-7k3pnqyz>13.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#14" data-astro-cid-7k3pnqyz>14.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#15" data-astro-cid-7k3pnqyz>15.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#16" data-astro-cid-7k3pnqyz>16.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#17" data-astro-cid-7k3pnqyz>17.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#18" data-astro-cid-7k3pnqyz>18.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#19" data-astro-cid-7k3pnqyz>19.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#20" data-astro-cid-7k3pnqyz>20.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#21" data-astro-cid-7k3pnqyz>21.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#22" data-astro-cid-7k3pnqyz>22.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#23" data-astro-cid-7k3pnqyz>23.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#24" data-astro-cid-7k3pnqyz>24.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#25" data-astro-cid-7k3pnqyz>25.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#26" data-astro-cid-7k3pnqyz>26.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#27" data-astro-cid-7k3pnqyz>27.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#28" data-astro-cid-7k3pnqyz>28.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#29" data-astro-cid-7k3pnqyz>29.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#30" data-astro-cid-7k3pnqyz>30.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#31" data-astro-cid-7k3pnqyz>31.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#32" data-astro-cid-7k3pnqyz>32.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#33" data-astro-cid-7k3pnqyz>33.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#34" data-astro-cid-7k3pnqyz>34.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#35" data-astro-cid-7k3pnqyz>35.</a></li></ol></details><script type="module">var e=new Map([...document.querySelectorAll(`.toc a`)].map(e=>[decodeURIComponent(e.hash.slice(1)),e])),t=new IntersectionObserver(t=>{for(let n of t)n.isIntersecting&&(e.forEach(e=>e.classList.remove(`active`)),e.get(n.target.id)?.classList.add(`active`))},{rootMargin:`0px 0px -75% 0px`});e.forEach((e,n)=>{let r=document.getElementById(n);r&&t.observe(r)});</script><div class="prose" data-astro-cid-yuursof3><h1 id="第三章">第三章</h1>
+<h2 id="1">1.</h2>
+<p><strong>机器语言程序</strong>: 由若干条机器指令组成的序列<br>
+<strong>机器指令</strong>: 介于微指令和伪指令之间的指令, 处于硬件和软件的交界面<br>
+<strong>汇编语言</strong>: 与机器语言一一对应的符号化表示语言<br>
+<strong>汇编指令</strong>: 用若干个助记符表表示的与机器指令一一对应的指令</p>
+<!--more--> 
+<p><strong>汇编语言程序</strong>: 用汇编语言编写的程序<br>
+<strong>汇编助记符</strong>: 用来表示指令操作码的容易记忆的英文单词或缩写, 用来表示操作数或地址码的标号、变量名称、寄存器名称、常数等<br>
+<strong>汇编程序</strong>: 用来将汇编语言源程序中的汇编指令翻译成机器指令的程序<br>
+<strong>反汇编程序</strong>: 机器指令反过来翻译成汇编指令的程序<br>
+<strong>机器级代码</strong>: 由机器指令和汇编指令组成的代码<br>
+<strong>通用寄存器</strong>: 没有专门用途的可以存放各类定点操作数的寄存器<br>
+<strong>变址寄存器</strong>: ESI<br>
+<strong>基址寄存器</strong>: EBP<br>
+<strong>栈指针寄存器</strong>: ESP<br>
+<strong>指令指针寄存器</strong>: EIP<br>
+<strong>标志寄存器</strong>: EFLAGS<br>
+<strong>条件标志(条件码)</strong>: 用来存放运行的状态信息, 由硬件自动设定<br>
+<strong>寻址方式</strong>: 根据指令给定信息得到操作数或操作数地址的方式<br>
+<strong>立即寻址</strong>: 指令中直接给出操作数<br>
+<strong>寄存器寻址</strong>: 指令中给出操作数所存放的寄存器的编号<br>
+<strong>相对寻址</strong>: 计算的是转移目标指令的线性地址<br>
+<strong>存储器操作数</strong>: 操作数在存储器单元中<br>
+<strong>实地址模式</strong>: 最大寻址空间为1MB, 存储管理采用分段方式, 每段的最大地址空间为64KB<br>
+<strong>保护模式</strong>: 为了实现在多任务方式下对不同任务使用的虚拟存储空间进行完全隔离, 以保护不同任务之间不会相互破坏各自的代码和数据<br>
+有效地址: 给出了操作数所在段的段内偏移地址<br>
+<strong>比例变址</strong>: 变址值等于变址寄存器内容乘以比例系数<br>
+<strong>非比例变址</strong>: 变址值就是变址寄存器的内容<br>
+<strong>比例系数(比例因子)</strong>: 操作数的字节个数<br>
+<strong>MMX指令</strong>: 每个MMX寄存器实际上是对应80位浮点数据寄存器中64位尾数所占的位<br>
+<strong>SSE指令集</strong>: 采用SIMD技术的指令集<br>
+<strong>SIMD</strong>: 单指令多数据, 实现单条指令同时并行处理多个数据元素的功能<br>
+<strong>多媒体扩展通用寄存器</strong>: 8个128位的SSE指令专用寄存器XMM0~XMM7<br>
+<strong>栈</strong>: 栈是一种采用”先进后出”方式访问的一块存储区<br>
+<strong>调用者保存寄存器</strong>: 在过程P调用过程Q时, Q可以直接使用这三个寄存器, 不用将它们的值保存到栈中<br>
+<strong>被调用者保存寄存器</strong>: Q必须将它们的值保存到栈中再使用它们, 并在返回P之前先恢复它们的值<br>
+<strong>帧指针寄存器</strong>: EBP<br>
+<strong>当前栈帧</strong>: 帧指针EBP和栈指针ESP指向区间之间的区域<br>
+<strong>按值传递参数</strong>: 形参是基本类型变量名<br>
+<strong>按地址传递参数</strong>: 形参是指针类型变量或构造类型变量名<br>
+<strong>嵌套调用</strong>: 某个函数调用另一个函数<br>
+<strong>递归调用</strong>: 某个函数调用自己本身<br>
+<strong>缓冲区溢出</strong>: 超越数组存储区范围的访问<br>
+<strong>缓冲区溢出攻击</strong>: 利用缓冲区溢出漏洞所进行的攻击行为<br>
+<strong>栈随机化</strong>: 程序加载的栈空间的起始位置随机变化的技术<br>
+<strong>金丝雀值</strong>: 在函数的准备阶段, 在其栈帧中的缓冲区底部与保存的寄存器状态之间加入一个随机生存的特定值</p>
+<h2 id="2">2.</h2>
+<ol>
+<li>机器指令通常由主操作码(OP)、ModR/M、SIM、位移和立即数. 主操作码表示进行的操作, Mod和R/M表示另一操作数的寻址方式. SIB确定比例因子、变址寄存器和基值寄存器. 位移字段给出位移量, 立即数字段用于给出指令中的一个源操作数.</li>
+<li>预处理---编译---汇编---链接</li>
+<li>仅NOT指令不影响条件标志符, 其他指令执行后, OF=CF=0, 而ZF和SF则根据运算结果来设置: 若结果为全0，则ZF=1; 若最高位为1, 则SF=1. 移位可能改变CF、OF、SF和ZF.</li>
+<li>条件转移指令以条件标志位的逻辑运算结果作为转移依据. 例如</li>
+</ol>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>cmpl %eax %adx</span></span>
+<span class="line"><span>jge label</span></span></code></pre>
+<ol start="5">
+<li>调用指令是一种无条件转移指令, 它们都能改变程序执行顺序, CALL指令在跳转到被调用过程执行之前先要把返回地址压栈.</li>
+<li>按值传递会把参数的值压入栈中, 而按地址传递则会将值的地址压入栈中.</li>
+<li>递归调用的执行一直要等到满足跳出过程的条件才结束, 在这之前递归调用的非静态局部变量会一直保存在栈中, 直到过程执行结束才会释放. 同时, 每增加一次过程调用, 就要增加许多条包含在准备阶段和结束阶段的额外指令, 这些指令的执行实际开销对程序的性能影响很大.</li>
+<li>因为由于字宽的存储器限制, 为了避免由于多次访存带来指令执行效率的降低, 编译器会进行对齐.</li>
+<li>对数组的引用没有边界约束.</li>
+</ol>
+<h2 id="3">3.</h2>
+<p>(1) movw, 基址加比例变址加位移, 寄存器寻址<br>
+(2) movb, 寄存器寻址, 基址加位移<br>
+(3) addl, 比例变址加位移, 寄存器寻址<br>
+(4) orb, 基址寻址, 寄存器寻址<br>
+(5) pushl, 立即数寻址<br>
+(6) movl, 立即数寻址, 寄存器寻址<br>
+(7) testw, 寄存器寻址, 寄存器寻址<br>
+(8) leal, 基址加变址加位移, 寄存器寻址</p>
+<h2 id="4">4.</h2>
+<p>(1) 立即数寻址前要加%, <code>movl $0xFF, (%eax)</code><br>
+(2) 操作数和寄存器的长度不符, <code>movw %ax, 12(%ebp)</code><br>
+(3) 操作数2不能是立即数, <code>addl $0xF0, %ecx</code><br>
+(4) 立即数长度超出操作数长度, <code>orl $0xFFFF0, ($ebx)</code><br>
+(5) 基址寄存器需要时通用寄存器, <code>addb $0xF8, ($edi)</code><br>
+(6) 两个操作数长度不匹配, <code>movl %ebx, %eax</code><br>
+(7) 不存在esx寄存器, <code>addl %esi, %eax</code><br>
+(8) 缺失变址寄存器, <code>movw 8(%ebp), %ax</code></p>
+<h2 id="5">5.</h2>
+<table>
+<thead>
+<tr>
+<th>src_type</th>
+<th>dst_type</th>
+<th>机器级表示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>char</td>
+<td>int</td>
+<td><code>movsbl %al, (%edx)</code></td>
+</tr>
+<tr>
+<td>int</td>
+<td>char</td>
+<td><code>movb %al, (%edx)</code></td>
+</tr>
+<tr>
+<td>int</td>
+<td>unsigned</td>
+<td><code>movl %eax, (%edx)</code></td>
+</tr>
+<tr>
+<td>short</td>
+<td>int</td>
+<td><code>movswl %ax, (%edx)</code></td>
+</tr>
+<tr>
+<td>unsigned char</td>
+<td>unsigned</td>
+<td><code>movzbl %al, (%adx)</code></td>
+</tr>
+<tr>
+<td>char</td>
+<td>unsigned</td>
+<td><code>movsbl %al, (%adx)</code></td>
+</tr>
+<tr>
+<td>int</td>
+<td>int</td>
+<td><code>movl %eax, (%adx)</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="6">6.</h2>
+<p>(1) zptr对应的实参储存在<code>16(%ebp)</code>, yptr对应的实参储存在<code>12(%ebp)</code>, xptr对应实参储存在<code>8(%ebp)</code><br>
+(2)</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>void func(int *xptr, int *yptr, int *zptr)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  int temp1 = *xptr, temp2 = *yptr, temp3 = *zptr;</span></span>
+<span class="line"><span>  *yptr = temp1;</span></span>
+<span class="line"><span>  *zptr = temp2;</span></span>
+<span class="line"><span>  *xptr = temp3;</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<h2 id="7">7.</h2>
+<p>(1) <code>x</code><br>
+(2) <code>x + y + 4</code><br>
+(3) <code>x + 8 * y</code><br>
+(4) <code>x + 2 * y + 12</code><br>
+(5) <code>4 * x</code><br>
+(6) <code>x + y</code></p>
+<h2 id="8">8.</h2>
+<p>(1) <code>%edx</code>, <code>0x00000070</code>, <code>OF = 0, SF = 0, ZF = 0, CF = 0</code><br>
+(2) <code>%ecx</code>, <code>0x80000008</code>, <code>OF = 1, SF = 1, ZF = 0, CF = 0</code><br>
+(3) <code>%bx</code>,  <code>0xff00</code>,     <code>OF = 0, SF = 1, ZF = 0, CF = 0</code><br>
+(4) None, <code>OF = 0, SF = 1, ZF = 0, CF = 0</code><br>
+(5) <code>%ecx</code>, <code>0x11e25500</code>, <code>OF = 1, SF = 0, ZF = 0, CF = 1</code><br>
+(6) <code>%eax</code>, <code>0x00930000</code>, <code>OF = 1, SF = 0, ZF = 0, CF = 1</code><br>
+(7) <code>%cx</code>, <code>0xf</code>, <code>OF = 0, SF = 0, ZF = 0</code></p>
+<h2 id="9">9.</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>movl 12(%ebp), %ecx # R[ecx]&#x3C;--M[R[ebp]+12], 即R[ecx]=y</span></span>
+<span class="line"><span>sall $8, %ecx       # R[ecx]&#x3C;--R[ecx]&#x3C;&#x3C;8, 即R[ecx]=y&#x3C;&#x3C;8</span></span>
+<span class="line"><span>movl 8(%ebp), %eax  # R[eax]&#x3C;--M[R[ebx]+8], 即R[eax]=x</span></span>
+<span class="line"><span>movl 20(%ebp), %edx # R[edx]&#x3C;--M[R[ebx]+20], 即R[edx]=k</span></span>
+<span class="line"><span>imull %edx, %eax    # R[eax]&#x3C;--R[eax]*R[edx], 即R[eax]=k*x</span></span>
+<span class="line"><span>movl 16(%ebp), %edx # R[edx]&#x3C;--M[R[ebp]+16], 即R[edx]=z</span></span>
+<span class="line"><span>andl $66520, %edx   # R[edx]&#x3C;--R[edx]&#x26;0xfff0, 即R[edx]=z&#x26;0xfff0</span></span>
+<span class="line"><span>addl %ecx, %edx     # R[edx]&#x3C;--R[edx]+R[ecx], 即R[edx]=(y&#x3C;&#x3C;8)+(z&#x26;0xfff0)</span></span>
+<span class="line"><span>subl %adx, %eax     # R[eax]&#x3C;--R[eax]-R[edx], 即R[eax]=(k*x)-((y&#x3C;&#x3C;8)+(z&#x26;0xfff0))</span></span></code></pre>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>int operate(int x, int y, int z, int k)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  int v = (k*x)-((y&#x3C;&#x3C;8)+(z&#x26;0xfff0));</span></span>
+<span class="line"><span>  return v;</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<h2 id="10">10.</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>movl 12(%ebp), %eax # R[eax]&#x3C;--M[R[ebp]+12], 即R[eax]=x</span></span>
+<span class="line"><span>movl 29(%ebp), %ecx # R[ecx]&#x3C;--M[R[ebp]+20], 即将y的高32位赋值给R[ecx]</span></span>
+<span class="line"><span>imull %eax, %ecx    # R[ecx]&#x3C;--R[ecx]*R[eax], 即将y的高32位乘以x</span></span>
+<span class="line"><span>mull 16(%ebp)       # 将y的低32位乘以x, 将低32位储存在R[eax], 将高32位储存在R[edx]</span></span>
+<span class="line"><span>leal (%ecx, %edx), %edx # R[edx]&#x3C;--R[ecx]+R[edx], 即将结果的高32位相加</span></span>
+<span class="line"><span>movl 8(%ebp), %ecx  # R[ecx]&#x3C;--M[R[ebp]+8], 即将d传入R[ecx]</span></span>
+<span class="line"><span>movl %eax, (%ecx)   # M[R[ecx]]&#x3C;--R[eax], 即将结果的低32位传入d指向的位置的底32位</span></span>
+<span class="line"><span>movl %edx, 4(%ecx)  # M[R[ecx]+4]&#x3C;--R[edx], 即将结果的高32位传入d指向的位置的高32位</span></span></code></pre>
+<p>num_type是<code>unsigned long long int</code></p>
+<h2 id="11">11.</h2>
+<p>(1) <code>0x8048394</code>, <code>0x804838e+5+1e</code><br>
+(2) <code>0x8048386</code>, 指令中的<code>00 ao 04 08</code>直接指定了地址, <code>01</code>指定了立即数<br>
+(3) <code>0x80492cc</code><br>
+(4) <code>0x8048196</code></p>
+<h2 id="12">12.</h2>
+<p>(1)</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>movb 8(%ebp), %dl # R[dl]&#x3C;--M[R[ebp]+8], 即R[dl]=x</span></span>
+<span class="line"><span>movl 12(%ebp), %eax # R[eax]&#x3C;--M[R[ebp]+12], 即R[eax]=p</span></span>
+<span class="line"><span>testl %eax, %eax # 判断p是否为0</span></span>
+<span class="line"><span>je .L1 # ZF=0时跳转到.L1</span></span>
+<span class="line"><span>testb $0x80, $dl # 判断x是否小于0</span></span>
+<span class="line"><span>je .L1 # ZF=0时跳转到.L1</span></span>
+<span class="line"><span>addb %dl, (%eax) # M[R[eax]]&#x3C;--M[R[eax]]+R[dl]</span></span>
+<span class="line"><span>.L1</span></span></code></pre>
+<p>因为if中有两条判断指令<br>
+(2)</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>if(!p)</span></span>
+<span class="line"><span>  goto false_label;</span></span>
+<span class="line"><span>if(x>=0)</span></span>
+<span class="line"><span>  goto false_label;</span></span>
+<span class="line"><span>*p += x;</span></span>
+<span class="line"><span>false_label:</span></span></code></pre>
+<h2 id="13">13.</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>int func(int x, int y)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  int z = x;</span></span>
+<span class="line"><span>  if (z &#x3C;= -100){</span></span>
+<span class="line"><span>    if (y > z)</span></span>
+<span class="line"><span>      z = z + y;</span></span>
+<span class="line"><span>    else</span></span>
+<span class="line"><span>      z = z - y;</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>  } else if (1)</span></span>
+<span class="line"><span>    z = z &#x3C; 16 ? z * y : z &#x26; y;</span></span>
+<span class="line"><span>  return z;</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<h2 id="14">14.</h2>
+<p>(1)</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>movw 8(%ebp), %bx # R[bx]&#x3C;--M[R[ebp]+8], R[bx]=x</span></span>
+<span class="line"><span>movw 12(%ebp), %si # R[si]&#x3C;--M[R[ebp]+12], R[si]=y</span></span>
+<span class="line"><span>movw 16(%ebp), %cx # R[cx]&#x3C;--M[R[ebp]+16], R[cx]=k</span></span>
+<span class="line"><span>.L1:</span></span>
+<span class="line"><span>movw %si, %dx # R[dx]&#x3C;--R[si], R[dx]=y</span></span>
+<span class="line"><span>movw %dx, %ax # R[ax]&#x3C;--R[dx], R[ax]=y</span></span>
+<span class="line"><span>sarw $15, %dx # 将R[dx]的值算数右移15位</span></span>
+<span class="line"><span>idiv %cx # R[dx]和R[ax]表示的值除以R[cx](k), 商储存在R[ax], 余数储存在R[dx]中</span></span>
+<span class="line"><span>imulw %dx, %bx # R[bx]&#x3C;--R[dx]*R[bx]</span></span>
+<span class="line"><span>decw %cx # R[cx]&#x3C;--R[cx]-1</span></span>
+<span class="line"><span>testw %cx, %cx # 判断R[cx]是否大于0</span></span>
+<span class="line"><span>jle .L2 # 若SF!=OF或ZF=0则跳转到.L2</span></span>
+<span class="line"><span>cmpw %cx, %si # 比较R[si](y)和R[cx](k)的大小</span></span>
+<span class="line"><span>jg .L1 # 若y>k时, 跳转到.L1</span></span>
+<span class="line"><span>.L2:</span></span>
+<span class="line"><span>movswl %bx, %eax # 将R[bx]中的按符号扩展到R[eax]中</span></span></code></pre>
+<p>(2) bx, si是被调用者保存寄存器, eax, cx, dx是调用者保存寄存器, bx, si必须保存到栈中<br>
+(3) 因为idiv的操作数是16位数, 则除数保存在dx-ax中, DX寄存器算数右移15位是为了进行符号扩展</p>
+<h2 id="15">15.</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>int f1(unsigned x)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  int y = 0;</span></span>
+<span class="line"><span>  while (x != 0){</span></span>
+<span class="line"><span>    y ^= x;</span></span>
+<span class="line"><span>    x >>= 1;</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>  return 1 &#x26;&#x26; y;</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<p>判断x二进制表示中1的奇偶个数, 奇为1, 偶为0</p>
+<h2 id="16">16.</h2>
+<p>函数sw中的switch共有6个分支, 处理.L7时取值为3,9, 处理.L2时为4,5, 处理.L3时为6, 处理.L4时为7, 处理.L5时为8, 处理.L6时为10. 标号为3,9,或者大于10时执行default语句. 4,5会执行同一标号, 3,9和大于10会执行同一标号.</p>
+<h2 id="17">17.</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>unsigned int test(char a, unsigned short b, unsigned short c, short *p)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  *p = a;</span></span>
+<span class="line"><span>  return b*c;</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<h2 id="18">18.</h2>
+<p>(1) <code>0xbc00001c</code>, <code>0xbc00001c</code>, <code>0xbc000030</code><br>
+(2) <code>0xbc00001c</code>, <code>0xbbfffff4</code>, <code>0xbc000020</code><br>
+(3) y变量在<code>-8(%ebp)</code>, x变量在<code>-4(%ebp)</code><br>
+(4)</p>
+<table>
+<thead>
+<tr>
+<th>地址</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0xbc000020</td>
+<td>funct返回地址</td>
+</tr>
+<tr>
+<td>0xbc00001c(ebp)</td>
+<td>0xbc000030</td>
+</tr>
+<tr>
+<td>0xbc000018</td>
+<td>x = 0x16</td>
+</tr>
+<tr>
+<td>0xbc000014</td>
+<td>y = 0x100</td>
+</tr>
+<tr>
+<td>0xbc000010</td>
+<td></td>
+</tr>
+<tr>
+<td>0xbc00000c</td>
+<td></td>
+</tr>
+<tr>
+<td>0xbc000008</td>
+<td></td>
+</tr>
+<tr>
+<td>0xbc000004</td>
+<td></td>
+</tr>
+<tr>
+<td>0xbc000000</td>
+<td></td>
+</tr>
+<tr>
+<td>0xbbfffffc</td>
+<td>&#x26;y</td>
+</tr>
+<tr>
+<td>0xbbfffff8</td>
+<td>&#x26;x</td>
+</tr>
+<tr>
+<td>0xbbfffff4(esp)</td>
+<td>0x804c000</td>
+</tr>
+</tbody>
+</table>
+<h2 id="19">19.</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>int refunc(unsigned x) {</span></span>
+<span class="line"><span>  if (x == 0)</span></span>
+<span class="line"><span>    return 0;</span></span>
+<span class="line"><span>  unsigned nx = x / 2;</span></span>
+<span class="line"><span>  int rv = refunc(nx);</span></span>
+<span class="line"><span>  return nv + (1 &#x26; x);</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<p>统计x二进制表示中1的个数.</p>
+<h2 id="20">20.</h2>
+<table>
+<thead>
+<tr>
+<th>数组</th>
+<th>元素大小(B)</th>
+<th>数组大小(B)</th>
+<th>起始地址</th>
+<th>元素i的地址</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>char A[10]</td>
+<td>10</td>
+<td>10</td>
+<td>&#x26;A[0]</td>
+<td>&#x26;A[0]+i</td>
+</tr>
+<tr>
+<td>int B[100]</td>
+<td>100</td>
+<td>400</td>
+<td>&#x26; B[0]</td>
+<td>&#x26;B[0]+4*i</td>
+</tr>
+<tr>
+<td>short *C[5]</td>
+<td>5</td>
+<td>20</td>
+<td>&#x26;C[0]</td>
+<td>&#x26;C[0]+4*i</td>
+</tr>
+<tr>
+<td>short **D[6]</td>
+<td>6</td>
+<td>24</td>
+<td>&#x26;D[0]</td>
+<td>&#x26;D[0]+4*i</td>
+</tr>
+<tr>
+<td>long double E[10]</td>
+<td>10</td>
+<td>120</td>
+<td>&#x26;E[0]</td>
+<td>&#x26;E[0]+12*i</td>
+</tr>
+<tr>
+<td>long double *F[10]</td>
+<td>10</td>
+<td>40</td>
+<td>&#x26;F[0]</td>
+<td>&#x26;F[0]+4*i</td>
+</tr>
+</tbody>
+</table>
+<h2 id="21">21.</h2>
+<table>
+<thead>
+<tr>
+<th>表达式</th>
+<th>类型</th>
+<th>值</th>
+<th>汇编代码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S</td>
+<td>short *</td>
+<td>A<sub>S</sub></td>
+<td><code>leal (%edx), %eax</code></td>
+</tr>
+<tr>
+<td>S+i</td>
+<td>short *</td>
+<td>A<sub>S</sub>+2*i</td>
+<td><code>leal (%edx, %ecx, 2), %eax</code></td>
+</tr>
+<tr>
+<td>S[i]</td>
+<td>short</td>
+<td>M[A<sub>S</sub>+2*i]</td>
+<td><code>movw (%edx, %ecx, 2), %ax</code></td>
+</tr>
+<tr>
+<td>&#x26;S[10]</td>
+<td>short *</td>
+<td>A<sub>S</sub>+20</td>
+<td><code>leal 20(%edx), %eax</code></td>
+</tr>
+<tr>
+<td>&#x26;S[i+2]</td>
+<td>short *</td>
+<td>A<sub>S</sub>+2+i+4</td>
+<td><code>leal 4(%edx, %ecx, 2), %eax</code></td>
+</tr>
+<tr>
+<td>&#x26;S[i]-S</td>
+<td>int</td>
+<td>i</td>
+<td><code>movl %ecx, %eax</code></td>
+</tr>
+<tr>
+<td>S[4*i+4]</td>
+<td>short</td>
+<td>M[A<sub>S</sub>+8*i+8]</td>
+<td><code>movw 8(%edx, %ecx, 8), %eax</code></td>
+</tr>
+<tr>
+<td>*(S+i-2)</td>
+<td>short</td>
+<td>M[A<sub>S</sub>+2*i-4]</td>
+<td><code>movw -4(%edx, %ecx, 2), %eax</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="22">22.</h2>
+<p>M = 7, N = 5</p>
+<h2 id="23">23.</h2>
+<p>L = 18, M = 7, N = 9</p>
+<h2 id="24">24.</h2>
+<p>(1) M = 19, M储存在edi中, j储存在ecx中<br>
+(2)</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>for(; j &#x3C; M; i++) {</span></span>
+<span class="line"><span>    t = a[i][j];</span></span>
+<span class="line"><span>    a[i][j] = a[j][i]</span></span>
+<span class="line"><span>    a[j][i] = t;</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<h2 id="25">25.</h2>
+<p>(1) 16, 成员p的偏移是0, s.x的偏移是4, s.y的偏移是8, next的偏移是12<br>
+(2)</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>void np_init(struct node *np)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>    np->s.x = np->s.y;</span></span>
+<span class="line"><span>    np->p = &#x26;(np->s.x);</span></span>
+<span class="line"><span>    np->next = np;</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<h2 id="26">26.</h2>
+<table>
+<thead>
+<tr>
+<th>表达式EXPR</th>
+<th>TYPE类型</th>
+<th>汇编指令序列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>uptr->s1.x</td>
+<td>int</td>
+<td><code>movl (%eax), %eax</code><br><code>movl %eax, (%edx)</code></td>
+</tr>
+<tr>
+<td>uptr->s1.y</td>
+<td>short</td>
+<td><code>movw 4(%eax), %ax</code><br><code>movw %ax, (%edx)</code></td>
+</tr>
+<tr>
+<td>&#x26;uptr->s1.z</td>
+<td>short *</td>
+<td><code>leal 6(%eax), %eax</code><br><code>movl %eax, (%edx)</code></td>
+</tr>
+<tr>
+<td>uptr->s2.a</td>
+<td>short *</td>
+<td><code>movl %eax, (%edx)</code></td>
+</tr>
+<tr>
+<td>uptr->s2.a[uptr->s2.b]</td>
+<td>short</td>
+<td><code>movl 4(%eax), %ecx</code><br><code>movw (%eax, %ecx, 2), %cx</code><br><code>movw %cx, (%edx)</code></td>
+</tr>
+<tr>
+<td>*uptr->s2.p</td>
+<td>char</td>
+<td><code>movb 8(%eax), %al</code><br><code>movb %al, (%edx)</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="27">27.</h2>
+<p>(1) s的偏移量是0, c的偏移量是2, i的偏移量是4, d的偏移量是8, 结构体总大小是12, 结构起始位置的对其要求是4的倍数.<br>
+(2) i的偏移量是0, s的偏移量是4, c的偏移量是6, d的偏移量是7, 结构体总大小是8, 结构起始位置的对齐要求是4的倍数.<br>
+(3) c的偏移量是0, s的偏移量是2, i的偏移量是4, d的偏移量是8, 结构体总大小是12, 结构起始位置的对齐要求是4的倍数.<br>
+(4) s的偏移量是0, c的偏移量是6, 结构体总大小是8, 结构起始位置的对齐要求是2的倍数.<br>
+(5) c的偏移量是0, s的偏移量是4, i的偏移量是8, d的偏移量是12, e的偏移量是16, 结构体总大小是24, 结构起始位置的对齐要求是4的倍数.<br>
+(6) c的偏移量是0, s的偏移量是36, d的偏移量是40, 结构体总大小是44, 结构起始位置的对齐要求是4的倍数.</p>
+<h2 id="28">28.</h2>
+<p>c的偏移量是0, d的偏移量是8, i的偏移量是16, s的偏移量是20, p的偏移量是24, l的偏移量是28, g的偏移量是32, v的偏移量是40. 结构体总大小为48. 如下调整可以使得占用空间最小:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>struct {</span></span>
+<span class="line"><span>    double d;</span></span>
+<span class="line"><span>    long long g;</span></span>
+<span class="line"><span>    int i;</span></span>
+<span class="line"><span>    char *p;</span></span>
+<span class="line"><span>    long l;</span></span>
+<span class="line"><span>    void *v;</span></span>
+<span class="line"><span>    short s;</span></span>
+<span class="line"><span>    char c;</span></span>
+<span class="line"><span>} test;</span></span></code></pre>
+<h2 id="29">29.</h2>
+<p>(1)</p>
+<table>
+<thead>
+<tr>
+<th>地址</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0xbffc07f0</td>
+<td>0x80485c8(返回地址)</td>
+</tr>
+<tr>
+<td>0xbffc07ec(EBP)</td>
+<td>0xbffc0800(EBP旧值)</td>
+</tr>
+<tr>
+<td>0xbffc07e8</td>
+<td>0x8(EDI旧值)</td>
+</tr>
+<tr>
+<td>0xbffc07e4</td>
+<td>0x10(ESI旧值)</td>
+</tr>
+<tr>
+<td>0xbffc07e0</td>
+<td>0x5(EBX旧值)</td>
+</tr>
+<tr>
+<td>0xbffc07dc</td>
+<td></td>
+</tr>
+<tr>
+<td>0xbffc07d8</td>
+<td>(buf)</td>
+</tr>
+<tr>
+<td>0xbffc07d4</td>
+<td></td>
+</tr>
+<tr>
+<td>0xbffc07d0</td>
+<td></td>
+</tr>
+<tr>
+<td>0xbffc07cc</td>
+<td></td>
+</tr>
+<tr>
+<td>0xbffc07c8</td>
+<td></td>
+</tr>
+<tr>
+<td>0xbffc07c4(ESP)</td>
+<td>gets参数入口</td>
+</tr>
+</tbody>
+</table>
+<p>(2)</p>
+<table>
+<thead>
+<tr>
+<th>地址</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0xbffc07f0</td>
+<td>0x000D3938(返回地址)</td>
+</tr>
+<tr>
+<td>0xbffc07ec(EBP)</td>
+<td>0x37363534(EBP旧值)</td>
+</tr>
+<tr>
+<td>0xbffc07e8</td>
+<td>0x33323130(EDI旧值)</td>
+</tr>
+<tr>
+<td>0xbffc07e4</td>
+<td>0x46454443(ESI旧值)</td>
+</tr>
+<tr>
+<td>0xbffc07e0</td>
+<td>0x42413938(EBX旧值)</td>
+</tr>
+<tr>
+<td>0xbffc07dc</td>
+<td>0x37363534</td>
+</tr>
+<tr>
+<td>0xbffc07d8</td>
+<td>0x33323130(buf)</td>
+</tr>
+<tr>
+<td>0xbffc07d4</td>
+<td></td>
+</tr>
+<tr>
+<td>0xbffc07d0</td>
+<td></td>
+</tr>
+<tr>
+<td>0xbffc07cc</td>
+<td></td>
+</tr>
+<tr>
+<td>0xbffc07c8</td>
+<td></td>
+</tr>
+<tr>
+<td>0xbffc07c4(ESP)</td>
+<td>gets参数入口</td>
+</tr>
+</tbody>
+</table>
+<p>(3)<br>
+正确返回地址是: <code>0x80485c8</code><br>
+得到了<code>0x000d3938</code></p>
+<p>(4)<br>
+EBP, EDI, ESI, EBX被破坏</p>
+<p>(5)<br>
+malloc申请的长度应该为<code>strlen(buf)+1</code>, 最后应该赋值<code>result[strlen(buf)]=\0</code>, 应该检查result是否为<code>NULL</code></p>
+<h2 id="30">30.</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>abc(int c, long long int *a, int *b);</span></span>
+<span class="line"><span>abc(unsigned int c, long long int *a, int *b);</span></span>
+<span class="line"><span>abc(int c, unsigned long long int *a, int *b);</span></span>
+<span class="line"><span>abc(unsigned int c, unsigned long long int *a, int *b);</span></span></code></pre>
+<h2 id="31">31.</h2>
+<p>(1)</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>movl 8(%ebp), %edx # R[edx]&#x3C;--M[R[ebp]+8], 即R[edx]=x</span></span>
+<span class="line"><span>movl 12(%ebp), %ecx # R[ecx]&#x3C;--M[R[ebp]+12], 即R[ecx]=k</span></span>
+<span class="line"><span>movl $255, %esi # R[esi] = 255, R[esi] = val</span></span>
+<span class="line"><span>movl $-2147483648, %edi # R[edi] = -2147483648, R[edi] = i</span></span>
+<span class="line"><span>.L3:</span></span>
+<span class="line"><span>movl %edi, %eax # R[eax]&#x3C;--R[edi], R[eax] = i</span></span>
+<span class="line"><span>andl %edx, %eax # R[eax]&#x3C;--R[edx]&#x26;R[eax], R[eax]=x&#x26;i</span></span>
+<span class="line"><span>xorl %eax, %esi # R[esi]&#x3C;--R[eax]^R[esi]</span></span>
+<span class="line"><span>movl %ecx, %ebx # R[ebx]&#x3C;--R[ecx], R[ebx]=k</span></span>
+<span class="line"><span>shrl %bl, %edi # R[edi]&#x3C;--R[edi]>>R[bl]</span></span>
+<span class="line"><span>test1 %edi, %edi # 判断R[edi]是否为0</span></span>
+<span class="line"><span>jne .L3</span></span>
+<span class="line"><span>movl %esi, %eax # R[eax]&#x3C;--R[esi]</span></span></code></pre>
+<p>(2)<br>
+x存放在EDX, k存放在ECX, val存放在ESI, i存放在EDI.<br>
+(3)<br>
+val=255, i=-2147483648<br>
+(4)<br>
+终止的条件是<code>i = 0</code>, i的修改<code>i = ((unsigned) i) >> (char) k</code><br>
+(5)</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>int lproc(int x, int k)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>    int val = 255;</span></span>
+<span class="line"><span>    int i;</span></span>
+<span class="line"><span>    for (i = -2147483648; i != 0; i = ((unsigned) i) >> (char) k) {</span></span>
+<span class="line"><span>        val ^= (x &#x26; i);</span></span>
+<span class="line"><span>    }</span></span>
+<span class="line"><span>    return val;</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<h2 id="32">32.</h2>
+<p>LEN = 7</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>typedef struct {</span></span>
+<span class="line"><span>    int idx;</span></span>
+<span class="line"><span>    int a[6];</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<h2 id="33">33.</h2>
+<p>(1) n1.ptr的偏移量是0, n1.data1的偏移量是4, n2.data2的偏移量是0, n2.next的偏移量是4<br>
+(2) node类型总大小占8字节<br>
+(3)</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>void chain_proc(union node *uptr) {</span></span>
+<span class="line"><span>    uptr->data1 = *(uptr->n2.next->n1.ptr) - uptr->data2;</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<h2 id="34">34.</h2>
+<p>(1) tptr通过RDI传递<br>
+(2)</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>long trace(tree_ptr tptr)</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>    long int val = 0;</span></span>
+<span class="line"><span>    while (tptr != NULL)</span></span>
+<span class="line"><span>    {</span></span>
+<span class="line"><span>        val = tptr->val;</span></span>
+<span class="line"><span>        tptr = tptr->left;</span></span>
+<span class="line"><span>    }</span></span>
+<span class="line"><span>    return val;</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<p>(3)<br>
+取出二叉树最左的叶子的值.</p>
+<h2 id="35">35.</h2>
+<p>(1) 第6行将a的值解释成double型打印, 第7行将a的值按指转化为double型再打印<br>
+(2) 略<br>
+(3) 每次的结果不一致<br>
+(4) 略<br>
+(5) 略<br>
+(6) 第6行对应于<code>movsd  -0x18(%rbp),%xmm0</code>, 第7行对应于<code>cvtsi2sd %eax,%xmm0</code><br>
+(7) 略</p></div></article><nav class="adjacent" aria-label="相邻文章" data-astro-cid-yuursof3><a href="/2023/05/11/计算机系统基础第四章习题/" data-astro-cid-yuursof3><small data-astro-cid-yuursof3>← 较新</small><span data-astro-cid-yuursof3>计算机系统基础第四章习题</span></a><a class="older" href="/2023/05/04/计算机系统基础第二章习题/" data-astro-cid-yuursof3><small data-astro-cid-yuursof3>较早 →</small><span data-astro-cid-yuursof3>计算机系统基础第二章习题</span></a></nav></main><footer class="container" data-astro-cid-jo6i4kqk><p data-astro-cid-jo6i4kqk><a href="https://github.com/wuyichao71" data-astro-cid-jo6i4kqk>GitHub</a> · <a href="mailto:wuyichao71@126.com" data-astro-cid-jo6i4kqk>Email</a> · <a href="/rss.xml" data-astro-cid-jo6i4kqk>RSS</a></p><p class="muted" data-astro-cid-jo6i4kqk>© 2022–2026 Yichao Wu (hapo) · 内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" data-astro-cid-jo6i4kqk>CC BY-NC-SA 4.0</a> 许可</p></footer></body></html><script type="module">for(let e of document.querySelectorAll(`.prose pre`)){let t=document.createElement(`button`);t.className=`copy-btn`,t.type=`button`,t.textContent=`复制`,t.addEventListener(`click`,async()=>{await navigator.clipboard.writeText(e.querySelector(`code`)?.innerText??``),t.textContent=`已复制`,setTimeout(()=>t.textContent=`复制`,1500)}),e.append(t)}</script>

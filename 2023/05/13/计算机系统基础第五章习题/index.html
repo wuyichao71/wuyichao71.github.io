@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>计算机系统基础第五章习题 | Hapo&#39;s blog</title><meta name="description" content="第五章 1. 指令周期 : CPU取出并执行一条指令的时间成为指令周期 机器周期 : 一个指令周期可分为取指令、读操作数、执行并写结果等多个基本工作周期, 称为机器周期 控制信号 : 对指令进行译码生成的控制信息 控制部件 : 控制部件根据每条指令功能的不同生成对数据通路的控制信…"><meta name="author" content="Yichao Wu (hapo)"><link rel="canonical" href="https://wuyichao71.github.io/2023/05/13/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E7%AC%AC%E4%BA%94%E7%AB%A0%E4%B9%A0%E9%A2%98/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Hapo's blog" href="/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:type" content="article"><meta property="og:title" content="计算机系统基础第五章习题"><meta property="og:description" content="第五章 1. 指令周期 : CPU取出并执行一条指令的时间成为指令周期 机器周期 : 一个指令周期可分为取指令、读操作数、执行并写结果等多个基本工作周期, 称为机器周期 控制信号 : 对指令进行译码生成的控制信息 控制部件 : 控制部件根据每条指令功能的不同生成对数据通路的控制信…"><meta property="og:url" content="https://wuyichao71.github.io/2023/05/13/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E5%9F%BA%E7%A1%80%E7%AC%AC%E4%BA%94%E7%AB%A0%E4%B9%A0%E9%A2%98/"><meta property="og:site_name" content="Hapo's blog"><meta name="theme-color" content="#fdfdfc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#15171a" media="(prefers-color-scheme: dark)"><script>
+      document.documentElement.dataset.theme =
+        localStorage.getItem('theme') ??
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script><link rel="stylesheet" href="/_astro/katex.Cp-YI5mj.css"><link rel="stylesheet" href="/_astro/Base.vlBeQxSb.css"><style>.meta[data-astro-cid-vk7tuqbn]{color:var(--muted);flex-wrap:wrap;align-items:center;gap:.15rem .45rem;font-size:.88rem;display:flex}.meta[data-astro-cid-vk7tuqbn]>span[data-astro-cid-vk7tuqbn]>a[data-astro-cid-vk7tuqbn]{color:var(--muted)}.meta[data-astro-cid-vk7tuqbn]>span[data-astro-cid-vk7tuqbn]>a[data-astro-cid-vk7tuqbn]:hover{color:var(--accent)}.tags[data-astro-cid-vk7tuqbn]{flex-wrap:wrap;gap:.3rem;margin-left:.2rem;display:inline-flex}
+.toc[data-astro-cid-7k3pnqyz]{border:1px solid var(--border);border-radius:8px;margin:0 0 2rem;padding:.7rem 1rem;font-size:.9rem}summary[data-astro-cid-7k3pnqyz]{cursor:pointer;color:var(--muted);font-weight:600}ol[data-astro-cid-7k3pnqyz]{margin:.5rem 0 0;padding:0;list-style:none}li[data-astro-cid-7k3pnqyz]{padding-left:calc(var(--indent) * 1.1rem);line-height:1.7}a[data-astro-cid-7k3pnqyz]{color:var(--fg)}a[data-astro-cid-7k3pnqyz]:hover{color:var(--accent)}@media (width>=1280px){.toc[data-astro-cid-7k3pnqyz]{top:8rem;left:calc(50% + var(--max) / 2 + 1.5rem);border:0;width:15rem;max-height:calc(100vh - 10rem);padding:0;position:fixed;overflow-y:auto}.toc[data-astro-cid-7k3pnqyz] summary[data-astro-cid-7k3pnqyz]{pointer-events:none;list-style:none}.toc[data-astro-cid-7k3pnqyz] summary[data-astro-cid-7k3pnqyz]::-webkit-details-marker{display:none}a[data-astro-cid-7k3pnqyz].active{color:var(--accent);font-weight:600}}.post[data-astro-cid-yuursof3] header[data-astro-cid-yuursof3]{margin:2.2rem 0 1.6rem}h1[data-astro-cid-yuursof3]{margin:0 0 .5rem;font-size:1.85rem;line-height:1.3}.adjacent[data-astro-cid-yuursof3]{border-top:1px solid var(--border);grid-template-columns:1fr 1fr;gap:1rem;margin-top:3rem;padding-top:1.2rem;display:grid}.adjacent[data-astro-cid-yuursof3] a[data-astro-cid-yuursof3]{color:var(--fg);flex-direction:column;display:flex}.adjacent[data-astro-cid-yuursof3] a[data-astro-cid-yuursof3]:hover{color:var(--accent);text-decoration:none}.adjacent[data-astro-cid-yuursof3] small[data-astro-cid-yuursof3]{color:var(--muted)}.adjacent[data-astro-cid-yuursof3] .older[data-astro-cid-yuursof3]{text-align:right}
+</style></head><body><header class="site-header" data-astro-cid-nen7h5rs><div class="container bar" data-astro-cid-nen7h5rs><a class="brand" href="/" data-astro-cid-nen7h5rs>Hapo&#39;s blog</a><div class="right" data-astro-cid-nen7h5rs><a class="icon" href="/search/" aria-label="搜索" title="搜索" data-astro-cid-nen7h5rs><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-nen7h5rs><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-nen7h5rs></circle><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-nen7h5rs></path></svg></a><button id="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色模式" data-astro-cid-l6lhmie6><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><circle cx="12" cy="12" r="4.5" fill="currentColor" data-astro-cid-l6lhmie6></circle><g stroke="currentColor" stroke-width="2" stroke-linecap="round" data-astro-cid-l6lhmie6><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" data-astro-cid-l6lhmie6></path></g></svg><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" data-astro-cid-l6lhmie6><path fill="currentColor" d="M20.7 14.6A8.5 8.5 0 0 1 9.4 3.3a8.5 8.5 0 1 0 11.3 11.3z" data-astro-cid-l6lhmie6></path></svg></button><script type="module">document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let e=document.documentElement.dataset.theme===`dark`?`light`:`dark`;document.documentElement.dataset.theme=e,localStorage.setItem(`theme`,e)});</script></div></div><nav class="container" aria-label="主导航" data-astro-cid-nen7h5rs><ul data-astro-cid-nen7h5rs><li data-astro-cid-nen7h5rs><a href="/" data-astro-cid-nen7h5rs>首页</a></li><li data-astro-cid-nen7h5rs><a href="/archives/" data-astro-cid-nen7h5rs>归档</a></li><li data-astro-cid-nen7h5rs><a href="/categories/" data-astro-cid-nen7h5rs>分类</a></li><li data-astro-cid-nen7h5rs><a href="/tags/" data-astro-cid-nen7h5rs>标签</a></li><li data-astro-cid-nen7h5rs><a href="/projects/" data-astro-cid-nen7h5rs>项目</a></li><li data-astro-cid-nen7h5rs><a href="/schedule/" data-astro-cid-nen7h5rs>日程</a></li><li data-astro-cid-nen7h5rs><a href="/about/" data-astro-cid-nen7h5rs>关于</a></li></ul></nav></header><main class="container"><article class="post" data-pagefind-body data-astro-cid-yuursof3><header data-astro-cid-yuursof3><h1 data-pagefind-meta="title" data-astro-cid-yuursof3>计算机系统基础第五章习题</h1><div class="meta" data-astro-cid-vk7tuqbn><time datetime="2023-05-13T23:10:14.000Z" data-astro-cid-vk7tuqbn>2023-05-13</time><span data-astro-cid-vk7tuqbn>· 7 分钟</span><span data-astro-cid-vk7tuqbn>· <a href="/categories/计算机/" data-astro-cid-vk7tuqbn>计算机</a></span><span class="tags" data-astro-cid-vk7tuqbn><a class="chip" href="/tags/计算机系统基础/" data-astro-cid-vk7tuqbn>#计算机系统基础</a></span></div></header><details class="toc" open data-astro-cid-7k3pnqyz><summary data-astro-cid-7k3pnqyz>目录</summary><ol data-astro-cid-7k3pnqyz><li style="--indent:0" data-astro-cid-7k3pnqyz><a href="#第五章" data-astro-cid-7k3pnqyz>第五章</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#1" data-astro-cid-7k3pnqyz>1.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#2" data-astro-cid-7k3pnqyz>2.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#3" data-astro-cid-7k3pnqyz>3.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#4" data-astro-cid-7k3pnqyz>4.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#5" data-astro-cid-7k3pnqyz>5.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#6" data-astro-cid-7k3pnqyz>6.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#7" data-astro-cid-7k3pnqyz>7.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#8" data-astro-cid-7k3pnqyz>8.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#9" data-astro-cid-7k3pnqyz>9.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#10" data-astro-cid-7k3pnqyz>10.</a></li><li style="--indent:1" data-astro-cid-7k3pnqyz><a href="#11" data-astro-cid-7k3pnqyz>11.</a></li></ol></details><script type="module">var e=new Map([...document.querySelectorAll(`.toc a`)].map(e=>[decodeURIComponent(e.hash.slice(1)),e])),t=new IntersectionObserver(t=>{for(let n of t)n.isIntersecting&&(e.forEach(e=>e.classList.remove(`active`)),e.get(n.target.id)?.classList.add(`active`))},{rootMargin:`0px 0px -75% 0px`});e.forEach((e,n)=>{let r=document.getElementById(n);r&&t.observe(r)});</script><div class="prose" data-astro-cid-yuursof3><h1 id="第五章">第五章</h1>
+<h2 id="1">1.</h2>
+<p><strong>指令周期</strong>: CPU取出并执行一条指令的时间成为指令周期<br>
+<strong>机器周期</strong>: 一个指令周期可分为取指令、读操作数、执行并写结果等多个基本工作周期, 称为机器周期<br>
+<strong>控制信号</strong>: 对指令进行译码生成的控制信息<br>
+<strong>控制部件</strong>: 控制部件根据每条指令功能的不同生成对数据通路的控制信号</p>
+<!--more-->
+<p><strong>功能部件</strong>: 数据通路中专门进行数据运算的部件<br>
+<strong>执行部件</strong>: 数据通路中专门进行数据运算的部件<br>
+<strong>操作元件</strong>: 组合逻辑元件<br>
+<strong>状态元件</strong>: 时序逻辑元件<br>
+<strong>多路选择器</strong>: 多路选择器需要控制信号Select来确定选择哪个输入被输出<br>
+<strong>程序计数器(PC)</strong>: 用来存放即将执行指令的地址<br>
+<strong>指令寄存器(IR)</strong>: IR用以存放现行指令<br>
+<strong>指令译码器(ID)</strong>: ID对指令寄存器中的操作码部分进行分析解释, 产生相应的译码信号提供给操作控制信号形成部件<br>
+<strong>硬连线控制器</strong>: 硬连线路控制器的基本实现思路是, 将指令执行过程中每个时钟周期所包含的控制信号取值组合看成一个状态, 每来一个时钟周期, 控制信号会有一组新的取值, 也就是一个新的状态, 这样, 所有指令的执行过程就可以用一个有限状态转换图来描述. 实现时, 用一个组合逻辑电路(一般为PLA电路)来生成控制信号, 用一个状态寄存器实现状态之间的转换<br>
+<strong>微程序控制器</strong>: 微程序控制器的基本实现思路是, 仿照程序设计方法, 将每条指令的执行过程用一个微程序来表示, 将指令执行过程中每个时钟周期所包含的控制信号取值组合看成是由多个微命令组成的一条微指令, 每条微指令实际上就是一个0/1序列, 一个微程序由若干条微指令组成<br>
+<strong>控制存储器(CS)</strong>: 指令对应的微程序事先存放在的一个只读存储器<br>
+<strong>微指令</strong>: 指令执行过程中每个时钟周期所包含的控制信号取值组合看成是由多个微命令组成的一条微指令<br>
+<strong>微程序</strong>: 一个微程序由若干条微指令组成<br>
+<strong>内部异常</strong>: 由CPU内部的异常引起的意外事件<br>
+<strong>外部中断</strong>: 设备控制器向CPU发出的要求CPU对这些情况进行处理的中断请求<br>
+<strong>指令流水线</strong>: 将指令的各阶段看成相应的流水段, 指令的执行过程就构成了一条指令流水线<br>
+<strong>指令吞吐率</strong>: 单位时间内执行的指令个数<br>
+<strong>流水段寄存器</strong>: 用来保存对应组合逻辑处理的结果<br>
+<strong>流水线冒险</strong>: 一些使流水无法正确、按时执行后续指令, 从而引起流水线阻塞或停顿<br>
+<strong>结构冒险</strong>: 也称为硬件资源冲突, 引起结构冒险的原因在于同一个部件同时被不同指令所用, 也就是说它是由硬件资源竞争造成的<br>
+<strong>数据冒险</strong>: 也称为数据相关, 引起数据冒险的原因在于, 后面指令用到前面指令的运算结果时, 前面指令的结果还没产生<br>
+<strong>控制冒险</strong>: 由于发生了指令执行顺序改变而引起的流水线阻塞<br>
+<strong>流水线阻塞</strong>: 流水线无法正确、按时执行后续指令<br>
+<strong>空操作</strong>: 除修改PC外其他什么操作都不做<br>
+<strong>转发(旁路)</strong>: 在数据通路中一旦产生运算结果或一旦存储器读出数据, 就把它们通过一条旁路直接送到相关后续指令在ALU阶段的ALU输入端<br>
+<strong>延迟时间损失片</strong>: 由于流水线阻塞而带来的延迟执行周期数<br>
+<strong>静态多发射</strong>: 通过编译器静态推测来辅助完成”指令打包”和”冒险处理”<br>
+<strong>动态多发射</strong>: 由处理器硬件动态进行流水线调度来完成”指令打包”和”冒险处理”, 能在一个时钟周期内执行一条以上指令<br>
+<strong>超流水线</strong>: 通过增加流水线级数来使更多的指令同时在流水线中重叠执行<br>
+<strong>超长指令字(VLIW)</strong>: 静态多发射指令最初被称为”超长指令字”<br>
+<strong>超标量流水线</strong>: 采用动态多发射流水线技术<br>
+<strong>动态流水线调度</strong>: 处理器通过指令相关性检测和动态分支预测等手段, 投机性地不按指令顺序执行, 当发生流水线阻塞时, 根据指令的依赖关系, 动态地到后面找一些没有依赖关系的指令提前执行<br>
+<strong>乱序执行</strong>: 动态流水线调度</p>
+<h2 id="2">2.</h2>
+<p>(1) CPU最基本的部件是数据通路和控制部件, CPU的基本职能是周而复始地执行指令<br>
+(2) 每条指令的执行都会改变PC中的值, 因而CPU能够不断地执行新的指令<br>
+(3) 一条指令的执行要经过取指令、指令译码、计算源操作数地址并取操作数、执行数据操作、计算目的操作数地址并存结果、计算下条指令地址这几个步骤. 对于取指令和指令译码, 所有指令的操作都一样, 其余步骤不同指令的操作可能不同<br>
+(4) 取指令部件的功能是从PC所指的存储单元中取出指令送到指令寄存器(IR). 控制器的功能是对指令进行译码, 将译码结果与状态/标志信号和时序信号等进行组合, 产生指令执行过程中所需的控制信号<br>
+(5) 因为为了使CPU能从执行指令状态转入等待状态, 需要有一个控制信号, 该控制信号用WMFC表示, 在同步方式下, 存储器总是在读信号read发出后的固定几个时钟周期内准备好数据， 因而CPU不必等待主存发回MFC信号<br>
+(6) 硬连线控制器诉对快, 适合于实现简单、规整的指令系统. 微程序控制器因为采用软件设计思想, 不管指令多复杂, 只要事先将其包含的操作所用的控制信号存储在控存中, 就可以在指令执行时将控制信号取出, 以控制指令的执行<br>
+(7) 硬连线路控制器适合于实现简单、规整的指令系统, 而微程序控制器只要事先将其包含的操作所用的控制信号存储在控存中, 就可以在指令执行时将控制信号取出, 以控制指令的执行<br>
+(8) 流水下方式下, 一条指令执行时间加长了, 程序的执行时间缩短了<br>
+(9) 1. 指南长度应尽量一致 2. 指令格式应尽量规整 3. 采用load/store型指令风格 4. 数据和指令在存储器中要”对齐”存放</p>
+<h2 id="3">3.</h2>
+<p>(1) 40ps<br>
+(2) 280ps</p>
+<h2 id="4">4.</h2>
+<p>PC<sub>out</sub>, MOVb, MAR<sub>in</sub><br>
+MemR<br>
+PC<sub>out</sub>, INCb, Y<sub>in</sub><br>
+Y<sub>out</sub>, MOVa, PC<sub>in</sub><br>
+MDR<sub>out</sub>, MOVb, IR<sub>in</sub><br>
+PC<sub>out</sub>, MOVb, MAR<sub>in</sub><br>
+MemR<br>
+PC<sub>out</sub>, INCb, Y<sub>in</sub><br>
+Y<sub>out</sub>, MOVa, PC<sub>in</sub><br>
+SP~out, DECb, Y<sub>in</sub><br>
+Y<sub>out</sub>, MOVa, SP<sub>in</sub><br>
+SP<sub>out</sub>, MOVb, MAR<sub>in</sub><br>
+MemW</p>
+<h2 id="5">5.</h2>
+<p>(1)</p>
+<table>
+<thead>
+<tr>
+<th>时钟</th>
+<th>功能</th>
+<th>有效控制信号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>Y←MDR</td>
+<td>MDR<sub>out</sub>, Y<sub>in</sub></td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Z←(R1)+Y</td>
+<td>R1<sub>out</sub>, add(Z<sub>in</sub>)</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>R1←(Z)</td>
+<td>Z<sub>out</sub>, R1<sub>in</sub></td>
+</tr>
+</tbody>
+</table>
+<p>3个时钟周期</p>
+<p>(2)</p>
+<table>
+<thead>
+<tr>
+<th>时钟</th>
+<th>功能</th>
+<th>有效控制信号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>MAR←MDR</td>
+<td>MDR<sub>out</sub>, MAR<sub>in</sub></td>
+</tr>
+<tr>
+<td>C2(2)</td>
+<td>MDR←M(MAR)</td>
+<td>MemR</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Y←MDR</td>
+<td>MDR<sub>out</sub>, Y<sub>in</sub></td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Z←(R1)+Y</td>
+<td>R1<sub>out</sub>, add(Z<sub>in</sub>)</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>R1←(Z)</td>
+<td>Z<sub>out</sub>, R1<sub>in</sub></td>
+</tr>
+</tbody>
+</table>
+<p>6个时钟周期</p>
+<p>(3)</p>
+<table>
+<thead>
+<tr>
+<th>时钟</th>
+<th>功能</th>
+<th>有效控制信号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>MAR←MDR</td>
+<td>MDR<sub>out</sub>, MAR<sub>in</sub></td>
+</tr>
+<tr>
+<td>C2(2)</td>
+<td>MDR←M(MAR)</td>
+<td>MemR</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>MAR←MDR</td>
+<td>MDR<sub>out</sub>, MAR<sub>in</sub></td>
+</tr>
+<tr>
+<td>C4(2)</td>
+<td>MDR←M(MAR)</td>
+<td>MemR</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>Y←MDR</td>
+<td>MDR<sub>out</sub>, Y<sub>in</sub></td>
+</tr>
+<tr>
+<td>C6</td>
+<td>Z←(R1)+Y</td>
+<td>R1<sub>out</sub>, add(Z<sub>in</sub>)</td>
+</tr>
+<tr>
+<td>C7</td>
+<td>R1←(Z)</td>
+<td>Z<sub>out</sub>, R1<sub>in</sub></td>
+</tr>
+</tbody>
+</table>
+<p>9个时钟周期</p>
+<h2 id="6">6.</h2>
+<p>(1) 否, 因为时钟周期由最慢的存储单元决定<br>
+(2) 此时的ALU操作时间是180ps, 因此无影响<br>
+(3) 此时的ALU操作时间是210ps, 此时会变慢</p>
+<h2 id="7">7.</h2>
+<p>(1) 需要10<sup>-4</sup>s<br>
+(2) 快20倍<br>
+(3) 是</p>
+<h2 id="8">8.</h2>
+<p>(1) 190ps, 5.3×10<sup>9</sup>, 380ps<br>
+(2) 130ps, 7.7×10<sup>9</sup>, 390ps<br>
+(3) 110ps, 9.1×10<sup>9</sup>, 440ps<br>
+(4) 100ps, 1×10<sup>10</sup>, 600ps</p>
+<h2 id="9">9.</h2>
+<p>3, 3, 3, 不能, 最后一条指令无法做到</p>
+<h2 id="10">10.</h2>
+<p>(1) 2CPI<br>
+(2) 4CPI</p>
+<h2 id="11">11.</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>loop:</span></span>
+<span class="line"><span>lw $2, 100($6)</span></span>
+<span class="line"><span>lw $3, 200($7)</span></span>
+<span class="line"><span>add $6, $4, $7</span></span>
+<span class="line"><span>add $2, $2, $3 </span></span>
+<span class="line"><span>lw $2, 300($8)</span></span>
+<span class="line"><span>sub $3, $4, $6</span></span>
+<span class="line"><span>beq $2, $8, loop </span></span></code></pre></div></article><nav class="adjacent" aria-label="相邻文章" data-astro-cid-yuursof3><a href="/2023/05/31/计算机系统基础第六章习题/" data-astro-cid-yuursof3><small data-astro-cid-yuursof3>← 较新</small><span data-astro-cid-yuursof3>计算机系统基础第六章习题</span></a><a class="older" href="/2023/05/11/计算机系统基础第四章习题/" data-astro-cid-yuursof3><small data-astro-cid-yuursof3>较早 →</small><span data-astro-cid-yuursof3>计算机系统基础第四章习题</span></a></nav></main><footer class="container" data-astro-cid-jo6i4kqk><p data-astro-cid-jo6i4kqk><a href="https://github.com/wuyichao71" data-astro-cid-jo6i4kqk>GitHub</a> · <a href="mailto:wuyichao71@126.com" data-astro-cid-jo6i4kqk>Email</a> · <a href="/rss.xml" data-astro-cid-jo6i4kqk>RSS</a></p><p class="muted" data-astro-cid-jo6i4kqk>© 2022–2026 Yichao Wu (hapo) · 内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" data-astro-cid-jo6i4kqk>CC BY-NC-SA 4.0</a> 许可</p></footer></body></html><script type="module">for(let e of document.querySelectorAll(`.prose pre`)){let t=document.createElement(`button`);t.className=`copy-btn`,t.type=`button`,t.textContent=`复制`,t.addEventListener(`click`,async()=>{await navigator.clipboard.writeText(e.querySelector(`code`)?.innerText??``),t.textContent=`已复制`,setTimeout(()=>t.textContent=`复制`,1500)}),e.append(t)}</script>
